@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stedenbouwkundig onderzoek Kloosterstraat 38</title>
+<meta name="description" content="Interactieve studie naar bezonning en straatbeeld bij een conceptverzoek omgevingsvergunning, Kloosterstraat 38 / President Steijnstraat 103-rood, Haarlem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: one reading column; summary, then two studies, each with controls, drawing, readout and table */
+  --paper:#f3f5f4; --panel:#ffffff; --ink:#18242b; --mute:#5c6b72; --line:#cdd5d6;
+  --shade:#3d5a73; --extra:#d2452a; --nb:#7446b3; --sun:#e0a400; --garden:#4f8a5b; --build:#dfe4e3;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --paper:#11181c; --panel:#192227; --ink:#e6ecec; --mute:#97a6ab; --line:#33424a;
+  --shade:#7fa3c4; --extra:#ff7256; --nb:#b99cf2; --sun:#f2c230; --garden:#7cc08a; --build:#27333a;}}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--display);font-stretch:87%;text-wrap:balance;margin:0}
+figure{margin:0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:4px 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px/1 var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:8px}
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.grp>span{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end}
+.slide{flex:1 1 320px}
+.slide .row{display:flex;gap:14px;align-items:center}
+.slide input{flex:1;min-width:0;accent-color:var(--sun)}
+.slide output{font:500 22px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:6ch;text-align:right}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.draw{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px}
+.draw canvas{display:block;width:100%;height:auto}
+.draw figcaption{font-size:13px;color:var(--mute);padding:8px 4px 2px}
+.read{display:flex;flex-direction:column;gap:12px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--mute)} .kv dd{margin:0;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.big{font:500 30px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.big small{display:block;font:400 14px/1.3 var(--body);color:var(--mute);margin-top:4px}
+.pill{display:inline-block;font:500 12px/1 var(--mono);padding:5px 7px;border-radius:3px;border:1px solid currentColor;margin-top:8px}
+.pill.ok{color:var(--garden)} .pill.warn{color:var(--extra)} .pill.off{color:var(--mute)}
+.legend{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:8px}
+.study>h2{font-size:28px;font-weight:700}
+.study>.lead{max-width:70ch;margin:6px 0 0}
+.study{display:flex;flex-direction:column;gap:18px}
+.note{color:var(--mute);font-size:14px;margin:0;max-width:72ch}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font:500 12px/1.3 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--mute);vertical-align:bottom}
+thead tr.top th{text-align:center;border-bottom:0;padding-bottom:2px}
+thead tr.top th:first-child{text-align:left}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:var(--body);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+td.o{color:var(--extra)} td.n{color:var(--nb)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cols .card p,.cols .card li{font-size:14px}
+.cols .card p{margin:0 0 8px} .cols ul{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head h1{font-size:36px;line-height:1.08;font-weight:700;margin-top:12px}
+.head .sub{color:var(--mute);margin:8px 0 0;font-size:15px;max-width:72ch}
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.claim{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--garden);border-radius:4px;padding:16px 18px}
+.claim h2{font-size:19px;font-weight:700;margin-bottom:6px}
+.claim p{margin:0;font-size:15px}
+.claim p+p{margin-top:8px;color:var(--mute);font-size:14px}
+.claim a{font-weight:500}
+</style>
+<header class="head">
+  <div class="top">
+    <span class="tag" data-en="Indicative study by the owner, not a formal report">Indicatieve studie van de eigenaar, geen formeel rapport</span>
+    <div class="seg" id="lang" aria-label="Taal / Language">
+      <button type="button" data-l="nl" aria-pressed="true">Nederlands</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <h1 data-en="Urban planning study Kloosterstraat 38">Stedenbouwkundig onderzoek Kloosterstraat 38</h1>
+  <p class="sub" data-en="President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. This study accompanies a concept request for a permit for the existing structure on the roof of the corner extension. It examines the two points raised by urban planning: sunlight for the neighbours and the view from the street.">President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. Deze studie hoort bij een conceptverzoek voor een vergunning voor de bestaande opbouw op het dak van de hoekaanbouw. Zij onderzoekt de twee punten die stedenbouw heeft genoemd: de bezonning van de buren en het beeld vanaf de straat.</p>
+  <div class="claims">
+    <div class="claim">
+      <h2 data-en="1. Sunlight">1. Bezonning</h2>
+      <p id="claimSun">De opbouw staat aan de noordzijde van de naastgelegen tuin.</p>
+      <p><a href="#bezonning" data-en="Go to the sunlight study">Naar de bezonningsstudie</a></p>
+    </div>
+    <div class="claim">
+      <h2 data-en="2. View from the street">2. Straatbeeld</h2>
+      <p id="claimStreet">Het lange deel van de opbouw ligt 3,4 m terug van de straat.</p>
+      <p><a href="#straatbeeld" data-en="Go to the street view study">Naar de straatbeeldstudie</a></p>
+    </div>
+  </div>
+</header>
+
+<section class="card">
+  <div class="controls">
+    <div class="grp"><span data-en="Situation (applies to both studies)">Situatie (geldt voor beide studies)</span>
+      <div class="seg" id="scen"></div>
+    </div>
+  </div>
+  <p class="note" id="scenNote" style="margin-top:10px"></p>
+</section>
+
+<section class="study" id="bezonning">
+  <h2 data-en="1. Sunlight">1. Bezonning</h2>
+  <p class="lead" data-en="The plan shows where shadows fall for the chosen date and time. Red is sun that would return if the roof structure were removed. Purple is sun taken by the raising of the neighbouring building in 2025.">De plattegrond laat zien waar de schaduw valt op de gekozen datum en tijd. Rood is zon die terugkomt als de opbouw wordt weggehaald. Paars is zon die is weggenomen door de ophoging van het buurpand in 2025.</p>
+  <div class="controls">
+    <div class="grp"><span data-en="Date">Datum</span><div class="seg" id="dates"></div></div>
+    <div class="grp slide"><span data-en="Time of day (local clock)">Tijdstip (kloktijd)</span>
+      <div class="row"><input type="range" id="t" min="240" max="1320" step="5" value="720" aria-label="Tijdstip"><output id="tout" for="t">12:00</output></div>
+    </div>
+  </div>
+  <div class="stage">
+    <figure class="draw">
+      <canvas id="plan" width="1200" height="980" role="img" aria-label="Plattegrond met het noorden boven: gebouwen, de tuin van nr. 101 en de schaduwen."></canvas>
+      <figcaption data-en="Site plan, north up. Heights in metres above the pavement. Shadows are drawn on the ground.">Plattegrond, noorden boven. Hoogtes in meters boven het trottoir. Schaduw is op maaiveld getekend.</figcaption>
+    </figure>
+    <div class="read">
+      <div class="card">
+        <h3 data-en="Garden of no. 101 at this moment">Tuin van nr. 101 op dit moment</h3>
+        <div class="big"><span id="extraM2">0,0</span> m²<small data-en="in the shade of the roof structure">in de schaduw van de opbouw</small></div>
+        <div id="state" class="pill off"></div>
+        <dl class="kv" style="margin-top:12px">
+          <dt data-en="Shaded by the 2025 raising next door">Schaduw door ophoging buurpand (2025)</dt><dd id="nbM2"></dd>
+          <dt data-en="Other shade">Overige schaduw</dt><dd id="baseM2"></dd>
+          <dt data-en="Garden area">Oppervlak tuin</dt><dd id="gArea"></dd>
+          <dt data-en="Sun direction">Richting zon</dt><dd id="az"></dd>
+          <dt data-en="Sun height">Zonhoogte</dt><dd id="alt"></dd>
+        </dl>
+      </div>
+      <div class="card legend">
+        <div><i style="background:var(--extra)"></i><span data-en="Sun that returns if the roof structure is removed">Zon die terugkomt als de opbouw weg is</span></div>
+        <div><i style="background:var(--nb)"></i><span data-en="Sun taken by the 2025 raising next door">Zon weggenomen door ophoging buurpand (2025)</span></div>
+        <div><i style="background:var(--shade)"></i><span data-en="Other shade: houses, extension with parapet, neighbouring building as it was">Overige schaduw: woningen, aanbouw met borstwering, buurpand zoals het was</span></div>
+        <div><i style="background:var(--garden)"></i><span data-en="Garden of no. 101, in the sun">Tuin van nr. 101, in de zon</span></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h3 style="font-size:20px" data-en="Through the day">Verloop over de dag</h3>
+    <p class="note" style="margin:4px 0 10px" data-en="Square metres of the garden of no. 101 in shade on the chosen date. The solid lines show what each addition takes on top of everything else.">Vierkante meters van de tuin van nr. 101 in de schaduw op de gekozen datum. De doorgetrokken lijnen tonen wat elke toevoeging wegneemt bovenop al het andere.</p>
+    <figure class="draw"><canvas id="chart" width="1200" height="420" role="img" aria-label="Lijngrafiek van beschaduwd tuinoppervlak tegen het tijdstip."></canvas></figure>
+  </div>
+  <div>
+    <h3 style="font-size:20px" data-en="The usual study dates">De gebruikelijke toetsdata</h3>
+    <p class="note" style="margin:4px 0 10px" data-en="Share of each surface's daily direct sun taken by one addition, on top of everything else that stands there. Dutch sunlight studies show four season moments; the TNO guideline adds 19 February and 21 October. Only hours with the sun at least 10° above the horizon count, as in the TNO guideline. The first floor of no. 101 is the upstairs flat.">Aandeel van de dagelijkse directe zon op elk vlak dat één toevoeging wegneemt, bovenop al het andere dat er staat. Bezonningsstudies tonen vier seizoensmomenten; de TNO-richtlijn voegt 19 februari en 21 oktober toe. Alleen uren met de zon minstens 10° boven de horizon tellen mee, zoals in de TNO-richtlijn. De eerste verdieping van nr. 101 is de bovenwoning.</p>
+    <div class="tw"><table>
+      <thead>
+        <tr class="top"><th rowspan="2" data-en="Date">Datum</th><th colspan="2" data-en="Garden of 101">Tuin nr. 101</th><th colspan="2" data-en="Rear wall 101, ground floor">Achtergevel 101, begane grond</th><th colspan="2" data-en="Rear wall 101, first floor">Achtergevel 101, verdieping</th></tr>
+        <tr><th data-en="Roof structure">Opbouw</th><th data-en="Raising next door">Ophoging buurpand</th><th data-en="Roof structure">Opbouw</th><th data-en="Raising next door">Ophoging buurpand</th><th data-en="Roof structure">Opbouw</th><th data-en="Raising next door">Ophoging buurpand</th></tr>
+      </thead>
+      <tbody id="sunBody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="study" id="straatbeeld">
+  <h2 data-en="2. View from the street">2. Straatbeeld</h2>
+  <p class="lead" data-en="A person on the Kloosterstraat looks at the corner extension. The brick parapet at the street hides what stands behind it. Move the viewer to see how much of the roof structure rises above the parapet.">Iemand op de Kloosterstraat kijkt naar de hoekaanbouw. De gemetselde borstwering aan de straat onttrekt wat erachter staat aan het zicht. Verplaats de kijker om te zien hoeveel van de opbouw boven de borstwering uitkomt.</p>
+  <div class="controls">
+    <div class="grp slide"><span data-en="Distance of the viewer from the facade">Afstand van de kijker tot de gevel</span>
+      <div class="row"><input type="range" id="d" min="1" max="16" step="0.5" value="6" aria-label="Afstand tot de gevel"><output id="dout" for="d">6,0 m</output></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <figure class="draw">
+        <canvas id="sect" width="1200" height="520" role="img" aria-label="Doorsnede dwars op de Kloosterstraat met de kijker, de borstwering en de opbouw."></canvas>
+        <figcaption data-en="Section across the Kloosterstraat through the terrace and the long part. The dashed line is the sight line over the parapet.">Doorsnede dwars op de Kloosterstraat, over het terras en het lange deel. De stippellijn is de zichtlijn over de borstwering.</figcaption>
+      </figure>
+      <figure class="draw">
+        <canvas id="elev" width="1200" height="520" role="img" aria-label="Gevelaanzicht aan de Kloosterstraat met het zichtbare deel van de opbouw."></canvas>
+        <figcaption data-en="Kloosterstraat elevation, to scale. Red is the part of the roof structure this viewer can see. The dotted outline is hidden behind the parapet.">Gevelaanzicht Kloosterstraat, op schaal. Rood is het deel van de opbouw dat deze kijker ziet. De gestippelde omtrek gaat schuil achter de borstwering.</figcaption>
+      </figure>
+    </div>
+    <div class="read">
+      <div class="card">
+        <h3 data-en="Visible above the parapet">Zichtbaar boven de borstwering</h3>
+        <dl class="kv">
+          <dt data-en="Shed (stands at the street)">Berging (staat aan de straat)</dt><dd id="vShed"></dd>
+          <dt data-en="Long part (3.4 m back)">Lange deel (3,4 m terug)</dt><dd id="vLong"></dd>
+          <dt data-en="Raised section">Verhoogd dakdeel</dt><dd id="vRise"></dd>
+        </dl>
+        <div id="stState" class="pill off"></div>
+      </div>
+      <div class="card">
+        <h3 data-en="From what distance does it show?">Vanaf welke afstand zichtbaar?</h3>
+        <dl class="kv">
+          <dt data-en="Long part">Lange deel</dt><dd id="thLong"></dd>
+          <dt data-en="Raised section, today">Verhoogd dakdeel, nu</dt><dd id="thRise"></dd>
+        </dl>
+        <p class="note" style="margin-top:8px" data-en="Closer than this, the part is completely hidden behind the parapet.">Dichterbij gaat het onderdeel geheel schuil achter de borstwering.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="In proportion">In verhouding</h3>
+        <dl class="kv">
+          <dt data-en="Main house">Hoofdgebouw</dt><dd id="pHouse"></dd>
+          <dt data-en="Neighbouring building">Buurpand</dt><dd id="pNb"></dd>
+          <dt data-en="Parapet">Borstwering</dt><dd id="pPar"></dd>
+          <dt data-en="Shed">Berging</dt><dd id="pShed"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h3 style="font-size:20px" data-en="Visible height at fixed distances">Zichtbare hoogte op vaste afstanden</h3>
+    <p class="note" style="margin:4px 0 10px" data-en="Centimetres rising above the parapet for a viewer with an eye height of 1.60 m, standing straight in front of the extension.">Centimeters die boven de borstwering uitkomen voor een kijker met een ooghoogte van 1,60 m, recht voor de aanbouw.</p>
+    <div class="tw"><table>
+      <thead><tr><th data-en="Distance from the facade">Afstand tot de gevel</th><th data-en="Long part">Lange deel</th><th data-en="Raised section, today">Verhoogd dakdeel, nu</th><th data-en="Raised section, proposal">Verhoogd dakdeel, voorstel</th><th data-en="Shed">Berging</th></tr></thead>
+      <tbody id="stBody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="study">
+  <h2 data-en="Basis and limits">Uitgangspunten en beperkingen</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 data-en="Measurements">Maten</h3>
+      <ul>
+        <li data-en="Roof of the extension and terrace: 3.30 m above the pavement.">Dak van de aanbouw en terras: 3,30 m boven het trottoir.</li>
+        <li data-en="Brick parapet: 1.08 m above the terrace.">Gemetselde borstwering: 1,08 m boven het terras.</li>
+        <li data-en="Shed 2.17 m, long part 2.21 m, raised section 2.77 m above the terrace.">Berging 2,17 m, lange deel 2,21 m, verhoogd dakdeel 2,77 m boven het terras.</li>
+        <li data-en="Footprints measured on site on 6 November 2026.">Plattegrondmaten ter plaatse gemeten op 6 november 2026.</li>
+        <li data-en="Garden of no. 101 as drawn on the 1987 permit drawing: 5.56 × 5.00 m.">Tuin van nr. 101 volgens de vergunningstekening van 1987: 5,56 × 5,00 m.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 data-en="Orientation and method">Oriëntatie en methode</h3>
+      <p data-en="The rear of the houses faces east-south-east (105°), taken from the north arrows on the permit drawings of 1917, 1987 and 1988 and checked against the street map.">De achterzijde van de woningen is gericht op oostzuidoost (105°), afgeleid van de noordpijlen op de vergunningstekeningen van 1917, 1987 en 1988 en gecontroleerd met de stratenkaart.</p>
+      <p data-en="Sun positions are calculated for Haarlem (52.39° N, 4.64° E). A photo taken on 11 December 2026 at 13:56 matches the model: sun from the south-south-west, shadow of the long part on the owner's own terrace.">Zonnestanden zijn berekend voor Haarlem (52,39° NB, 4,64° OL). Een foto van 11 december 2026 om 13:56 uur komt overeen met het model: zon uit het zuidzuidwesten, schaduw van het lange deel op het eigen terras.</p>
+      <p data-en="Terrace only is the situation on the stamped 1988 permit drawing: extension with a parapet all round.">Alleen dakterras is de situatie op de gewaarmerkte vergunningstekening van 1988: aanbouw met rondom een borstwering.</p>
+    </div>
+    <div class="card">
+      <h3 data-en="Limits">Beperkingen</h3>
+      <ul>
+        <li data-en="The neighbouring building on the Kloosterstraat is estimated from photos: about 9 m high now, roughly level with the main house, and about 6.5 m before it was raised in 2025. A permit for that raising was granted in 2024 (Kloosterstraat 40-RD, case 0392-2024-0011359). The permitted heights should replace these estimates.">Het buurpand aan de Kloosterstraat is geschat van foto's: nu circa 9 m hoog, ongeveer gelijk aan het hoofdgebouw, en circa 6,5 m vóór de ophoging in 2025. Voor die ophoging is in 2024 een omgevingsvergunning verleend (Kloosterstraat 40-RD, zaak 0392-2024-0011359). De vergunde hoogtes horen deze schattingen te vervangen.</li>
+        <li data-en="The two main houses are one block of 9 m. Buildings further east and south are left out.">De twee hoofdgebouwen zijn één blok van 9 m. Bebouwing verder naar het oosten en zuiden is weggelaten.</li>
+        <li data-en="The rear wall of no. 101 is a plain wall, without its real window positions.">De achtergevel van nr. 101 is een vlakke wand, zonder de werkelijke raamposities.</li>
+        <li data-en="The street view assumes a viewer straight in front of the extension. The width of the street has not been measured.">Het straatbeeld gaat uit van een kijker recht voor de aanbouw. De breedte van de straat is niet gemeten.</li>
+        <li data-en="A formal study needs surveyed heights and a 3D model of the surroundings.">Een formele studie vraagt ingemeten hoogtes en een 3D-model van de omgeving.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" data-en="Sources: Noord-Hollands Archief, archive 2269, building files 197SCH1917, 195B1927, 104B1987 and 103B1988; Gemeenteblad 2024 no. 204199 (permit Kloosterstraat 40-RD, raising the roof structure of the second floor); own measurements; TNO guideline for sunlight (light norm).">Bronnen: Noord-Hollands Archief, toegang 2269, bouwdossiers 197SCH1917, 195B1927, 104B1987 en 103B1988; Gemeenteblad 2024 nr. 204199 (omgevingsvergunning Kloosterstraat 40-RD, het verhogen van de kapconstructie 2e verdieping); eigen metingen; TNO-richtlijn bezonning (lichte norm).</p>
+</section>
+
+</main>
+<script>
+/*CORE-START*/
+const LAT=52.3933, LON=4.6445, REAR_BEARING=105;
+const DATES=[
+ {id:'feb',nl:'19 feb',en:'19 Feb',doy:50,tz:1},{id:'mar',nl:'21 mrt',en:'21 Mar',doy:80,tz:1},{id:'jun',nl:'21 jun',en:'21 Jun',doy:172,tz:2},
+ {id:'sep',nl:'21 sep',en:'21 Sep',doy:264,tz:2},{id:'oct',nl:'21 okt',en:'21 Oct',doy:294,tz:2},{id:'dec',nl:'21 dec',en:'21 Dec',doy:355,tz:1}];
+const R=Math.PI/180;
+function sun(doy,localMin,tz){
+  const utcH=(localMin/60)-tz;
+  const g=2*Math.PI/365*(doy-1+(utcH-12)/24);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const tst=utcH*60+eq+4*LON;
+  const ha=(tst/4-180)*R, lat=LAT*R;
+  const cz=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha);
+  const alt=90-Math.acos(Math.max(-1,Math.min(1,cz)))/R;
+  let az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))/R+180;
+  az=((az%360)+360)%360;
+  return {alt,az};
+}
+/* local axes: u from the Kloosterstraat pavement towards SSW, v from the rear wall of the house towards ESE */
+const T=3.30, PAR=1.08, H_SHED=2.17, H_LONG=2.21, H_RISE=2.77, SETBACK=3.42, EYE=1.60;
+const HOUSES=[{u0:0,u1:11.3,v0:-10,v1:0,h:9.0}];
+const BASE=[{u0:0,u1:5.74,v0:0,v1:5.0,h:T+PAR}];
+const NB={u0:0,u1:10.7,v0:5.0,v1:17}, NB_NOW=9.0, NB_OLD=6.5;
+const NBOLD=[Object.assign({h:NB_OLD},NB)], NBNOW=[Object.assign({h:NB_NOW},NB)];
+function riseH(s){ return s==='today'?H_RISE:H_LONG; }
+function roof(s){
+  if(s==='terrace') return [];
+  const r=[{n:'long',u0:SETBACK,u1:5.74,v0:0,v1:5.0,h:T+H_LONG},{n:'rise',u0:SETBACK,u1:5.74,v0:0,v1:1.39,h:T+riseH(s)}];
+  if(s!=='noshed') r.unshift({n:'shed',u0:0,u1:SETBACK,v0:3.30,v1:5.0,h:T+H_SHED});
+  return r;
+}
+const GARDEN={u0:5.74,u1:11.3,v0:0,v1:5.0};
+const GAREA=(GARDEN.u1-GARDEN.u0)*(GARDEN.v1-GARDEN.v0);
+const ub=(REAR_BEARING+90)*R, vb=REAR_BEARING*R;
+const UE=Math.sin(ub),UN=Math.cos(ub),VE=Math.sin(vb),VN=Math.cos(vb);
+function sunLocal(s){ const e=Math.sin(s.az*R),n=Math.cos(s.az*R); return {su:e*UE+n*UN, sv:e*VE+n*VN, tan:Math.tan(s.alt*R)}; }
+function hitz(b,u,v,z,d){ let t0=0,t1=1e9;
+  for(const q of [[u,d.su,b.u0,b.u1],[v,d.sv,b.v0,b.v1]]){ const p=q[0],sd=q[1];
+    if(Math.abs(sd)<1e-9){ if(p<q[2]||p>q[3]) return false; }
+    else{ let a=(q[2]-p)/sd,c=(q[3]-p)/sd; if(a>c){const x=a;a=c;c=x;} t0=Math.max(t0,a); t1=Math.min(t1,c); } }
+  return t1>=t0 && z+t0*d.tan<b.h; }
+const any=(L,u,v,z,d)=>{ for(const b of L) if(hitz(b,u,v,z,d)) return true; return false; };
+/* 0 in the sun; 1 other shade; 2 sun that returns if the roof structure goes; 3 sun taken by the 2025 raising next door */
+function cls(u,v,z,d,rf){
+  if(any(HOUSES,u,v,z,d)||any(BASE,u,v,z,d)||any(NBOLD,u,v,z,d)) return 1;
+  const ours=rf.length>0&&any(rf,u,v,z,d), nb=any(NBNOW,u,v,z,d);
+  if(ours&&nb) return 1; if(ours) return 2; if(nb) return 3; return 0;
+}
+function gardenShade(doy,min,tz,scen){
+  const s=sun(doy,min,tz); if(s.alt<=0) return {s,base:GAREA,extra:0,nb:0,lit:0,night:true};
+  const d=sunLocal(s), rf=roof(scen), st=0.1, k=[0,0,0,0]; let n=0;
+  for(let u=GARDEN.u0+st/2;u<GARDEN.u1;u+=st) for(let v=GARDEN.v0+st/2;v<GARDEN.v1;v+=st){ n++; k[cls(u,v,0,d,rf)]++; }
+  const f=GAREA/n; return {s,lit:k[0]*f,base:k[1]*f,extra:k[2]*f,nb:k[3]*f,night:false};
+}
+function daySummary(D,scen){
+  let l=0,o=0,b=0;
+  for(let m=180;m<=1380;m+=5){ const g=gardenShade(D.doy,m,D.tz,scen); if(g.night||g.s.alt<10) continue; l+=g.lit; o+=g.extra; b+=g.nb; }
+  return {share:(l+o)>0?o/(l+o)*100:0, shareNb:(l+b)>0?b/(l+b)*100:0};
+}
+function wallSummary(D,scen,z0,z1){
+  const rf=roof(scen); let l=0,o=0,b=0;
+  for(let m=180;m<=1380;m+=5){ const s=sun(D.doy,m,D.tz); if(s.alt<10) continue; const d=sunLocal(s); if(d.sv<=0) continue;
+    const k=[0,0,0,0];
+    for(let u=5.79;u<11.3;u+=0.1) for(let z=z0;z<=z1;z+=0.1) k[cls(u,0.02,z,d,rf)]++;
+    l+=k[0]; o+=k[2]; b+=k[3]; }
+  return {share:(l+o)>0?o/(l+o)*100:0, shareNb:(l+b)>0?b/(l+b)*100:0};
+}
+/* street view: height hidden behind the parapet at the front face of the long part, for a viewer at distance d from the facade */
+function hideAt(d,front){ return front+SETBACK*(front-EYE)/d; }
+function street(d,scen){
+  const par=T+PAR, hid=hideAt(d,par), hasRoof=scen!=='terrace', shed=hasRoof&&scen!=='noshed';
+  const long=hasRoof?Math.max(0,T+H_LONG-hid):0;
+  const rise=hasRoof?Math.max(0,T+riseH(scen)-Math.max(hid,T+H_LONG)):0;
+  return {hid,long,rise,shed:shed?H_SHED-PAR:0};
+}
+function threshold(top){ const par=T+PAR; return top>par?SETBACK*(par-EYE)/(top-par):Infinity; }
+/*CORE-END*/
+
+let lang='nl';
+const L=(nl,en)=>lang==='en'?en:nl;
+const num=(x,dg)=>{ const s=x.toFixed(dg); return lang==='en'?s:s.replace('.',','); };
+const pc=x=>x<0.05?'0%':num(x,1)+'%';
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const SCEN=[['terrace','Alleen dakterras (1988)','Terrace only (1988)'],['today','Vandaag','Today'],['proposal','Voorstel','Proposal'],['noshed','Variant zonder berging','Variant without shed']];
+const SCEN_NOTE={
+ terrace:['Aanbouw met rondom een borstwering, zonder opbouw. Zo staat het op de gewaarmerkte tekening van 1988.','Extension with a parapet all round and nothing on the roof, as on the stamped 1988 drawing.'],
+ today:['De huidige situatie: berging aan de straat, lang deel erachter, verhoogd dakdeel tegen het hoofdgebouw.','The present situation: shed at the street, long part behind it, raised section against the main house.'],
+ proposal:['Het verhoogde dakdeel wordt verlaagd van 2,77 m naar 2,21 m boven het terras. De rest blijft.','The raised section is lowered from 2.77 m to 2.21 m above the terrace. The rest stays.'],
+ noshed:['Als het voorstel, en ook de berging aan de straat verdwijnt. Het lange deel met de trap blijft.','As the proposal, and the shed at the street is removed as well. The long part with the stair stays.']};
+let cur={date:DATES[2],scen:'today',min:720,d:6};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function rgba(hex,a){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return [n>>16&255,n>>8&255,n&255,Math.round(a*255)];}
+const F=(w,sz)=>w+' '+sz+'px "IBM Plex Sans",sans-serif', FM=sz=>'400 '+sz+'px "IBM Plex Mono",monospace';
+
+/* ---------- sunlight plan ---------- */
+const PW=1200,PH=980,SC=40,CU=4.4,CV=2.6;
+const cx=CU*UE+CV*VE, cy=CU*UN+CV*VN;
+function toPx(u,v){ const e=u*UE+v*VE-cx, n=u*UN+v*VN-cy; return [PW/2+e*SC, PH/2-n*SC]; }
+function toLocal(px,py){ const e=(px-PW/2)/SC+cx, n=(PH/2-py)/SC+cy; return [e*UE+n*UN, e*VE+n*VN]; }
+const off=document.createElement('canvas'); off.width=PW/4; off.height=PH/4;
+function poly(c,b){ const p=[[b.u0,b.v0],[b.u1,b.v0],[b.u1,b.v1],[b.u0,b.v1]].map(q=>toPx(q[0],q[1])); c.beginPath(); p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])); c.closePath(); }
+function label(c,b,lines,col,sz){ const q=toPx((b.u0+b.u1)/2,(b.v0+b.v1)/2); sz=sz||22; c.fillStyle=col; c.textAlign='center'; lines.forEach((t,i)=>{ c.font=F(i?'400':'600',i?sz-1:sz); c.fillText(t,q[0],q[1]+(i-(lines.length-1)/2)*(sz+5)+8); }); }
+function drawPlan(){
+  const c=$('plan').getContext('2d'), ink=css('--ink'), mute=css('--mute');
+  const g=gardenShade(cur.date.doy,cur.min,cur.date.tz,cur.scen), s=g.s, rf=roof(cur.scen);
+  c.clearRect(0,0,PW,PH); c.fillStyle=css('--panel'); c.fillRect(0,0,PW,PH);
+  c.fillStyle=css('--garden'); c.globalAlpha=.28; poly(c,GARDEN); c.fill(); c.globalAlpha=1;
+  if(s.alt>0){
+    const d=sunLocal(s), o=off.getContext('2d'), im=o.createImageData(off.width,off.height);
+    const K=[null,rgba(css('--shade'),.42),rgba(css('--extra'),.66),rgba(css('--nb'),.6)];
+    for(let y=0;y<off.height;y++) for(let x=0;x<off.width;x++){
+      const q=toLocal(x*4+2,y*4+2), k=K[cls(q[0],q[1],0,d,rf)];
+      if(k){ const i=(y*off.width+x)*4; im.data[i]=k[0]; im.data[i+1]=k[1]; im.data[i+2]=k[2]; im.data[i+3]=k[3]; }
+    }
+    o.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.drawImage(off,0,0,PW,PH);
+  } else { c.fillStyle=css('--shade'); c.globalAlpha=.25; c.fillRect(0,0,PW,PH); c.globalAlpha=1; }
+  c.lineWidth=2; c.strokeStyle=css('--garden'); poly(c,GARDEN); c.stroke();
+  const bcol=css('--build');
+  for(const b of [...HOUSES,{u0:0,u1:5.74,v0:0,v1:5.0}]){ c.fillStyle=bcol; poly(c,b); c.fill(); c.strokeStyle=ink; c.lineWidth=2; poly(c,b); c.stroke(); }
+  c.fillStyle=bcol; poly(c,NB); c.fill(); c.fillStyle=css('--nb'); c.globalAlpha=.2; poly(c,NB); c.fill(); c.globalAlpha=1; c.strokeStyle=css('--nb'); c.lineWidth=2.5; poly(c,NB); c.stroke();
+  for(const b of rf){ c.fillStyle=css('--extra'); c.globalAlpha=.22; poly(c,b); c.fill(); c.globalAlpha=1; c.strokeStyle=css('--extra'); c.lineWidth=2.5; poly(c,b); c.stroke(); }
+  label(c,HOUSES[0],[L('Hoofdgebouwen 103 en 101','Main houses 103 and 101'),L('circa 9 m','about 9 m')],ink);
+  label(c,{u0:0,u1:10.7,v0:5,v1:14},[L('Buurpand','Neighbouring building'),L('circa 9 m, opgehoogd 2025','about 9 m, raised 2025'),L('(daarvoor 6,5 m)','(6.5 m before)')],ink);
+  label(c,GARDEN,[L('Tuin nr. 101','Garden of 101')],ink,20);
+  const tl=L('Terras','Terrace');
+  if(rf.length){
+    for(const b of rf){ if(b.n==='shed') label(c,b,[L('Berging','Shed'),num(b.h,2)],ink,18); if(b.n==='rise') label(c,b,[num(b.h,2)],ink,18); }
+    label(c,{u0:SETBACK,u1:5.74,v0:1.6,v1:5},[L('Lang','Long'),num(T+H_LONG,2)],ink,18);
+    label(c,{u0:0,u1:SETBACK,v0:0,v1:cur.scen==='noshed'?5:3.3},[tl,num(T,2)],ink,18);
+  } else label(c,{u0:0,u1:5.74,v0:0,v1:5},[tl+' '+num(T,2),L('borstwering ','parapet ')+num(PAR,2)],ink,18);
+  const sp=toPx(-2.0,1.0); c.save(); c.translate(sp[0],sp[1]); c.rotate((REAR_BEARING-90)*R); c.fillStyle=mute; c.font=F('500',24); c.textAlign='center'; c.fillText('Kloosterstraat',0,0); c.restore();
+  c.strokeStyle=ink; c.fillStyle=ink; c.lineWidth=2; c.beginPath(); c.moveTo(70,130); c.lineTo(70,56); c.stroke(); c.beginPath(); c.moveTo(70,36); c.lineTo(56,66); c.lineTo(84,66); c.closePath(); c.fill(); c.font=F('600',26); c.textAlign='center'; c.fillText('N',70,164);
+  c.beginPath(); c.moveTo(40,PH-40); c.lineTo(40+5*SC,PH-40); c.stroke(); c.font=FM(22); c.textAlign='left'; c.fillStyle=mute; c.fillText('5 m',50+5*SC,PH-32);
+  if(s.alt>0){ const r=450, x=PW/2+Math.sin(s.az*R)*r, y=PH/2-Math.cos(s.az*R)*r; c.strokeStyle=css('--sun'); c.lineWidth=3; c.setLineDash([8,8]); c.beginPath(); c.moveTo(x,y); c.lineTo(PW/2+Math.sin(s.az*R)*(r-110),PH/2-Math.cos(s.az*R)*(r-110)); c.stroke(); c.setLineDash([]); c.fillStyle=css('--sun'); c.beginPath(); c.arc(x,y,17,0,7); c.fill(); }
+  $('extraM2').textContent=num(g.extra,1); $('nbM2').textContent=g.night?'':num(g.nb,1)+' m²'; $('baseM2').textContent=g.night?'':num(g.base,1)+' m²'; $('gArea').textContent=num(GAREA,1)+' m²';
+  $('az').textContent=g.night?'':Math.round(s.az)+'°'; $('alt').textContent=g.night?L('onder de horizon','below horizon'):num(s.alt,0)+'°';
+  const st=$('state');
+  if(g.night){st.className='pill off';st.textContent=L('zon onder de horizon','sun below horizon');}
+  else if(cur.scen==='terrace'){st.className='pill off';st.textContent=L('geen opbouw','nothing on the roof');}
+  else if(g.extra>0.5){st.className='pill warn';st.textContent=L('opbouw geeft schaduw','roof structure adds shade');}
+  else {st.className='pill ok';st.textContent=L('geen schaduw van de opbouw','no shade from the roof structure');}
+}
+function drawChart(){
+  const c=$('chart').getContext('2d'), W=1200,H=420, Lm=84,Rm=56,Tp=34,B=56, ink=css('--ink'), mute=css('--mute'), line=css('--line');
+  c.clearRect(0,0,W,H); c.fillStyle=css('--panel'); c.fillRect(0,0,W,H);
+  const x=m=>Lm+(m-240)/(1320-240)*(W-Lm-Rm), y=a=>H-B-a/30*(H-B-Tp);
+  c.font=FM(20); c.fillStyle=mute; c.strokeStyle=line; c.lineWidth=1;
+  for(let a=0;a<=30;a+=10){ c.beginPath(); c.moveTo(Lm,y(a)); c.lineTo(W-Rm,y(a)); c.stroke(); c.textAlign='right'; c.fillText(a+' m²',Lm-10,y(a)+6); }
+  c.textAlign='center'; for(let h=4;h<=22;h+=2) c.fillText(String(h).padStart(2,'0')+':00',x(h*60),H-B+26);
+  const pts=[]; for(let m=240;m<=1320;m+=5) pts.push([m,gardenShade(cur.date.doy,m,cur.date.tz,cur.scen)]);
+  for(const [k,col,dash,w] of [['base',css('--shade'),[7,7],2],['nb',css('--nb'),[],3.5],['extra',css('--extra'),[],3.5]]){ c.strokeStyle=col; c.lineWidth=w; c.setLineDash(dash); c.beginPath(); let on=false;
+    for(const [m,g] of pts){ if(g.night){on=false;continue;} const X=x(m),Y=y(g[k]); on?c.lineTo(X,Y):c.moveTo(X,Y); on=true; } c.stroke(); }
+  c.setLineDash([]); c.strokeStyle=ink; c.lineWidth=1.5; c.beginPath(); c.moveTo(x(cur.min),Tp); c.lineTo(x(cur.min),H-B); c.stroke();
+  c.textAlign='left'; c.font=F('500',20); let lx=Lm+12;
+  for(const [t,col] of [[L('Overige schaduw','Other shade'),css('--shade')],[L('Ophoging buurpand','Raising next door'),css('--nb')],[L('Opbouw','Roof structure'),css('--extra')]]){ c.fillStyle=col; c.fillRect(lx,Tp-22,22,5); c.fillStyle=ink; c.fillText(t,lx+30,Tp-12); lx+=c.measureText(t).width+70; }
+}
+let sunCache={};
+function sunTable(){
+  const sc=cur.scen==='terrace'?'today':cur.scen;
+  if(!sunCache[sc]) sunCache[sc]=DATES.map(D=>({D,g:daySummary(D,sc),w0:wallSummary(D,sc,0.3,2.8),w1:wallSummary(D,sc,3.6,6.0)}));
+  const res=sunCache[sc];
+  $('sunBody').innerHTML=res.map(r=>'<tr><td>'+L(r.D.nl,r.D.en)+'</td><td class="o">'+pc(r.g.share)+'</td><td class="n">'+pc(r.g.shareNb)+'</td><td class="o">'+pc(r.w0.share)+'</td><td class="n">'+pc(r.w0.shareNb)+'</td><td class="o">'+pc(r.w1.share)+'</td><td class="n">'+pc(r.w1.shareNb)+'</td></tr>').join('');
+  if(!sunCache.today) sunCache.today=DATES.map(D=>({D,g:daySummary(D,'today'),w0:wallSummary(D,'today',0.3,2.8),w1:wallSummary(D,'today',3.6,6.0)}));
+  const t=sunCache.today, mx=f=>Math.max(...t.map(f));
+  const ours=Math.max(mx(r=>r.g.share),mx(r=>r.w0.share),mx(r=>r.w1.share)), nbw=mx(r=>r.w1.shareNb);
+  $('claimSun').innerHTML=L(
+   '<strong>De opbouw staat aan de noordzijde van de naastgelegen tuin.</strong> Op de zes toetsdata neemt de opbouw '+(ours<0.05?'geen zon weg':'hooguit '+pc(ours)+' van de zon weg')+' van de tuin en de achtergevel van nr. 101. Ter vergelijking: de ophoging van het buurpand in 2025 neemt tot '+pc(nbw)+' van de zon op de achtergevel van de verdieping weg (hoogte buurpand geschat).',
+   '<strong>The roof structure stands on the north side of the neighbouring garden.</strong> On the six study dates it takes '+(ours<0.05?'no sun':'at most '+pc(ours)+' of the sun')+' from the garden and the rear wall of no. 101. For comparison: the raising of the neighbouring building in 2025 takes up to '+pc(nbw)+' of the sun on the first-floor rear wall (height of that building estimated).');
+}
+
+/* ---------- street view ---------- */
+function drawSect(){
+  const c=$('sect').getContext('2d'), W=1200,H=520, ink=css('--ink'), mute=css('--mute'), red=css('--extra'), bcol=css('--build');
+  const s=street(cur.d,cur.scen), sc=46, x0=880, gy=H-56;         /* x0 = facade line; street to the left */
+  const X=u=>x0+u*sc*1, Y=h=>gy-h*sc, par=T+PAR, hasRoof=cur.scen!=='terrace';
+  c.clearRect(0,0,W,H); c.fillStyle=css('--panel'); c.fillRect(0,0,W,H);
+  const xs=d=>x0-d*sc;
+  c.strokeStyle=ink; c.lineWidth=2; c.beginPath(); c.moveTo(0,gy); c.lineTo(W,gy); c.stroke();
+  /* extension body + parapet */
+  c.fillStyle=bcol; c.fillRect(X(0),Y(T),SETBACK*sc+2.32*sc,T*sc); c.fillRect(X(0),Y(par),0.25*sc,PAR*sc);
+  c.strokeRect(X(0),Y(T),5.74*sc,T*sc); c.strokeRect(X(0),Y(par),0.25*sc,PAR*sc);
+  /* long part and raised section */
+  if(hasRoof){
+    const top=T+H_LONG, rt=T+riseH(cur.scen);
+    c.fillStyle=bcol; c.fillRect(X(SETBACK),Y(top),2.32*sc,H_LONG*sc); c.strokeRect(X(SETBACK),Y(top),2.32*sc,H_LONG*sc);
+    if(rt>top){ c.setLineDash([6,5]); c.strokeRect(X(SETBACK),Y(rt),2.32*sc,(rt-top)*sc); c.setLineDash([]); }
+    const vis0=Math.max(s.hid,T);
+    if(s.long>0||s.rise>0){ c.fillStyle=red; c.globalAlpha=.75; const t2=s.rise>0?rt:top; c.fillRect(X(SETBACK),Y(t2),2.32*sc,(t2-Math.max(s.hid,T))*sc); c.globalAlpha=1; }
+  }
+  /* viewer */
+  const vx=xs(cur.d); c.strokeStyle=ink; c.lineWidth=3; c.beginPath(); c.moveTo(vx,gy); c.lineTo(vx,Y(1.45)); c.stroke(); c.beginPath(); c.arc(vx,Y(EYE),9,0,7); c.fillStyle=ink; c.fill();
+  /* sight line */
+  const far=6.4, hf=par+far*(par-EYE)/cur.d; c.strokeStyle=css('--sun'); c.lineWidth=3; c.setLineDash([9,7]); c.beginPath(); c.moveTo(vx,Y(EYE)); c.lineTo(X(0),Y(par)); c.lineTo(X(far)*1,Y(hf)); c.stroke(); c.setLineDash([]);
+  /* labels */
+  c.fillStyle=mute; c.font=F('400',24); c.textAlign='center';
+  c.fillText(L('Kloosterstraat','Kloosterstraat'),(vx+x0)/2,gy+36);
+  c.fillText(L('kijker, ooghoogte 1,60 m','viewer, eye height 1.60 m'),Math.max(190,vx),Y(EYE)-26);
+  c.textAlign='left'; c.fillStyle=ink; c.font=F('500',23);
+  c.textAlign='right'; c.fillText(L('borstwering ','parapet ')+num(par,2),X(0)-10,Y(par)+8); c.textAlign='left';
+  c.fillText(L('terras ','terrace ')+num(T,2),X(0.5),Y(T)+26);
+  if(hasRoof){ c.fillText(L('lange deel ','long part ')+num(T+H_LONG,2),X(SETBACK)+6,Y(T+H_LONG)+26); if(riseH(cur.scen)>H_LONG){ c.fillStyle=mute; c.fillText(L('verhoogd ','raised ')+num(T+H_RISE,2),X(SETBACK)+6,Y(T+H_RISE)-8); } }
+}
+function drawElev(){
+  const c=$('elev').getContext('2d'), W=1200,H=520, ink=css('--ink'), mute=css('--mute'), red=css('--extra'), bcol=css('--build');
+  const s=street(cur.d,cur.scen), sc=44, x0=440, gy=H-46, X=x=>x0+x*sc, Y=h=>gy-h*sc, par=T+PAR;
+  const hasRoof=cur.scen!=='terrace', shed=hasRoof&&cur.scen!=='noshed';
+  c.clearRect(0,0,W,H); c.fillStyle=css('--panel'); c.fillRect(0,0,W,H);
+  c.strokeStyle=ink; c.lineWidth=2;
+  const box=(xa,xb,h,fill,stroke)=>{ c.fillStyle=fill; c.fillRect(X(xa),Y(h),(xb-xa)*sc,h*sc); c.strokeStyle=stroke||ink; c.strokeRect(X(xa),Y(h),(xb-xa)*sc,h*sc); };
+  box(-9.5,0,NB_NOW,bcol); c.fillStyle=css('--nb'); c.globalAlpha=.18; c.fillRect(X(-9.5),Y(NB_NOW),9.5*sc,(NB_NOW-NB_OLD)*sc); c.globalAlpha=1;
+  c.setLineDash([6,5]); c.strokeStyle=css('--nb'); c.beginPath(); c.moveTo(X(-9.5),Y(NB_OLD)); c.lineTo(X(0),Y(NB_OLD)); c.stroke(); c.setLineDash([]); c.strokeStyle=ink;
+  box(5,16.5,9.0,bcol);
+  box(0,5,par,bcol); c.beginPath(); c.moveTo(X(0),Y(T)); c.lineTo(X(5),Y(T)); c.strokeStyle=mute; c.lineWidth=1; c.stroke(); c.lineWidth=2; c.strokeStyle=ink;
+  if(hasRoof){
+    const top=T+H_LONG, rt=T+riseH(cur.scen), xa=shed?1.70:0;
+    /* hidden outline of the long part and raised section */
+    c.setLineDash([3,5]); c.strokeStyle=mute; c.strokeRect(X(xa),Y(top),(5-xa)*sc,(top-par)*sc); if(rt>top) c.strokeRect(X(3.61),Y(rt),1.39*sc,(rt-top)*sc); c.setLineDash([]);
+    c.fillStyle=red; c.globalAlpha=.8;
+    if(s.long>0) c.fillRect(X(xa),Y(top),(5-xa)*sc,s.long*sc);
+    if(s.rise>0) c.fillRect(X(3.61),Y(rt),1.39*sc,s.rise*sc);
+    if(shed) c.fillRect(X(0),Y(T+H_SHED),1.70*sc,(H_SHED-PAR)*sc);
+    c.globalAlpha=1; c.strokeStyle=ink;
+    if(shed) c.strokeRect(X(0),Y(T+H_SHED),1.70*sc,(T+H_SHED)*sc);
+  }
+  c.beginPath(); c.moveTo(0,gy); c.lineTo(W,gy); c.stroke();
+  /* person for scale */
+  const px=X(2.6); c.lineWidth=3; c.beginPath(); c.moveTo(px,gy); c.lineTo(px,Y(1.5)); c.stroke(); c.beginPath(); c.arc(px,Y(1.65),8,0,7); c.fillStyle=ink; c.fill(); c.lineWidth=2;
+  c.fillStyle=ink; c.textAlign='center'; c.font=F('600',26);
+  c.fillText(L('Buurpand','Neighbouring building'),X(-4.75),Y(NB_NOW)+40); c.fillText(L('Hoofdgebouw','Main house'),X(10.75),Y(9)+40);
+  c.font=F('400',23); c.fillStyle=mute;
+  c.fillText(L('circa 9 m (6,5 m vóór 2025)','about 9 m (6.5 m before 2025)'),X(-4.75),Y(NB_NOW)+70); c.fillText(L('circa 9 m','about 9 m'),X(10.75),Y(9)+70);
+  c.fillText(L('aanbouw met borstwering ','extension with parapet ')+num(par,2)+' m',X(2.5),gy+34);
+  if(shed){ c.fillStyle=ink; c.font=F('500',22); c.fillText(L('berging ','shed ')+num(T+H_SHED,2),X(0.85),Y(T+H_SHED)-12); }
+}
+function streetRead(){
+  const s=street(cur.d,cur.scen), cm=x=>x<0.005?L('niet zichtbaar','not visible'):Math.round(x*100)+' cm';
+  const none=L('geen','none');
+  $('vShed').textContent=cur.scen==='terrace'||cur.scen==='noshed'?none:Math.round((H_SHED-PAR)*100)+' cm × '+num(1.70,2)+' m';
+  $('vLong').textContent=cur.scen==='terrace'?none:cm(s.long);
+  $('vRise').textContent=cur.scen==='terrace'?none:cm(s.rise);
+  const st=$('stState'), hidden=s.long<0.005&&s.rise<0.005;
+  if(cur.scen==='terrace'){ st.className='pill off'; st.textContent=L('geen opbouw','nothing on the roof'); }
+  else if(hidden&&cur.scen==='noshed'){ st.className='pill ok'; st.textContent=L('niets zichtbaar vanaf hier','nothing visible from here'); }
+  else if(hidden){ st.className='pill ok'; st.textContent=L('alleen de berging zichtbaar','only the shed is visible'); }
+  else { st.className='pill warn'; st.textContent=L('deel van de opbouw zichtbaar','part of the roof structure visible'); }
+  const th=x=>L('vanaf ','from ')+num(x,1)+' m';
+  $('thLong').textContent=th(threshold(T+H_LONG)); $('thRise').textContent=th(threshold(T+H_RISE));
+  $('pHouse').textContent=L('circa ','about ')+num(9,1)+' m'; $('pNb').textContent=L('circa ','about ')+num(NB_NOW,1)+' m'; $('pPar').textContent=num(T+PAR,2)+' m'; $('pShed').textContent=num(T+H_SHED,2)+' m';
+  $('dout').textContent=num(cur.d,1)+' m';
+}
+function streetTable(){
+  const cm=x=>x<0.005?'0 cm':Math.round(x*100)+' cm';
+  $('stBody').innerHTML=[3,6,9,12,15].map(d=>{ const a=street(d,'today'), b=street(d,'proposal'); return '<tr><td>'+d+' m</td><td>'+cm(a.long)+'</td><td>'+cm(a.long+a.rise)+'</td><td>'+cm(b.long+b.rise)+'</td><td>'+Math.round((H_SHED-PAR)*100)+' cm</td></tr>'; }).join('');
+  $('claimStreet').innerHTML=L(
+   '<strong>Het lange deel van de opbouw ligt 3,4 m terug van de straat en gaat schuil achter de borstwering.</strong> Recht voor de aanbouw is het pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m afstand. Aan de straat zelf staat alleen de berging: 1,70 m breed en '+Math.round((H_SHED-PAR)*100)+' cm boven de borstwering, tussen een hoofdgebouw van circa 9 m en een buurpand van circa 9 m.',
+   '<strong>The long part of the roof structure lies 3.4 m back from the street and is hidden behind the parapet.</strong> Straight in front of the extension it only shows from '+num(threshold(T+H_LONG),1)+' m away. At the street itself only the shed stands: 1.70 m wide and '+Math.round((H_SHED-PAR)*100)+' cm above the parapet, between a main house of about 9 m and a neighbouring building of about 9 m.');
+}
+
+/* ---------- wiring ---------- */
+function sunAll(){ $('tout').textContent=hhmm(cur.min); drawPlan(); drawChart(); }
+function streetAll(){ streetRead(); drawSect(); drawElev(); }
+function buildSegs(){
+  $('scen').innerHTML=SCEN.map(s=>'<button type="button" data-s="'+s[0]+'" aria-pressed="'+(s[0]===cur.scen)+'">'+L(s[1],s[2])+'</button>').join('');
+  $('dates').innerHTML=DATES.map(D=>'<button type="button" data-d="'+D.id+'" aria-pressed="'+(D.id===cur.date.id)+'">'+L(D.nl,D.en)+'</button>').join('');
+  $('scenNote').textContent=L(SCEN_NOTE[cur.scen][0],SCEN_NOTE[cur.scen][1]);
+}
+function everything(){ buildSegs(); sunTable(); streetTable(); sunAll(); streetAll(); }
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{ if(el.dataset.nl===undefined) el.dataset.nl=el.innerHTML; el.innerHTML=l==='en'?el.dataset.en:el.dataset.nl; });
+  [...$('lang').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.title=L('Stedenbouwkundig onderzoek Kloosterstraat 38','Urban planning study Kloosterstraat 38');
+  try{ localStorage.setItem('sk38-lang',l); }catch(e){}
+  everything();
+}
+$('lang').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setLang(b.dataset.l); });
+$('scen').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cur.scen=b.dataset.s; everything(); });
+$('dates').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cur.date=DATES.find(D=>D.id===b.dataset.d); buildSegs(); sunAll(); });
+$('t').addEventListener('input',e=>{ cur.min=+e.target.value; sunAll(); });
+$('d').addEventListener('input',e=>{ cur.d=+e.target.value; streetAll(); });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ sunAll(); streetAll(); });
+let start='nl'; try{ start=localStorage.getItem('sk38-lang')||'nl'; }catch(e){}
+if(location.hash==='#en') start='en';
+setLang(start);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ sunAll(); streetAll(); });
+</script>
+</body>
+</html>
