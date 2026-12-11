@@ -13,7 +13,7 @@ De studie vergelijkt vier situaties: alleen dakterras (zoals op de vergunningste
 
 ## Status
 
-Dit is een indicatieve studie van de eigenaar, geen formeel rapport. Uitgangspunten, bronnen en beperkingen staan onderaan de pagina. De hoogte van het buurpand is geschat en hoort te worden vervangen door de vergunde maten (omgevingsvergunning 0392-2024-0011359).
+Dit is een indicatieve studie van de eigenaar, geen formeel rapport. Uitgangspunten, bronnen en beperkingen staan onderaan de pagina. De hoogte van Kloosterstraat 40 is geschat en hoort te worden vervangen door de vergunde maten (omgevingsvergunning 0392-2024-0011359).
 
 ## Techniek
 
