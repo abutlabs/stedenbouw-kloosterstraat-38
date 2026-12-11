@@ -86,6 +86,7 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
 .claim p{margin:0;font-size:15px}
 .claim p+p{margin-top:8px;color:var(--mute);font-size:14px}
 .claim a{font-weight:500}
+.key{font-size:19px;line-height:1.45;font-weight:500;max-width:78ch;margin:14px 0 0;border-left:5px solid var(--garden);padding-left:14px}
 </style>
 <header class="head">
   <div class="top">
@@ -96,59 +97,21 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
     </div>
   </div>
   <h1 data-en="Urban planning study Kloosterstraat 38">Stedenbouwkundig onderzoek Kloosterstraat 38</h1>
-  <p class="sub" data-en="President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. This study accompanies a concept request for a permit for the existing structure on the roof of the corner extension. It examines the two points raised by urban planning: sunlight for the neighbours and the view from the street.">President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. Deze studie hoort bij een conceptverzoek voor een vergunning voor de bestaande opbouw op het dak van de hoekaanbouw. Zij onderzoekt de twee punten die stedenbouw heeft genoemd: de bezonning van de buren en het beeld vanaf de straat.</p>
-  <div class="claims">
-    <div class="claim">
-      <h2 data-en="1. Sunlight">1. Bezonning</h2>
-      <p id="claimSun">De opbouw staat aan de noordzijde van de naastgelegen tuin.</p>
-      <p><a href="#bezonning" data-en="Go to the sunlight study">Naar de bezonningsstudie</a></p>
-    </div>
-    <div class="claim">
-      <h2 data-en="2. View from the street">2. Straatbeeld</h2>
-      <p id="claimStreet">Het lange deel van de opbouw ligt 3,4 m terug van de straat.</p>
-      <p><a href="#straatbeeld" data-en="Go to the street view study">Naar de straatbeeldstudie</a></p>
-    </div>
-  </div>
-  <p class="sub" style="color:var(--ink)" data-en="A permit lets us insulate and install solar panels on what is already there.">Met een vergunning kunnen wij isoleren en zonnepanelen plaatsen op wat er al staat.</p>
+  <p class="key" id="keyFinding"></p>
+  <p class="sub"><span data-en="Study for a concept request about the existing roof structure at President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. Details are in the appendices:">Studie bij een conceptverzoek over de bestaande opbouw, President Steijnstraat 103-rood / Kloosterstraat 38, Haarlem. Details staan in de bijlagen:</span> <a href="#samenvatting" data-en="summary">samenvatting</a> · <a href="#leeswijzer" data-en="how to read">leeswijzer</a> · <a href="#uitgangspunten" data-en="basis and limits">uitgangspunten</a></p>
 </header>
-
-<section class="study" id="samenvatting">
-  <h2 data-en="Impact of the roof structure in one table">De invloed van de opbouw in één tabel</h2>
-  <div class="tw"><table>
-    <thead><tr><th data-en="What was examined">Wat is onderzocht</th><th data-en="Result for the roof structure as it stands today">Uitkomst voor de opbouw zoals die er nu staat</th></tr></thead>
-    <tbody id="impBody"></tbody>
-  </table></div>
-  <div class="card">
-    <h3 data-en="How to read the simulation">Zo leest u de simulatie</h3>
-    <ol style="margin:0;padding-left:20px;font-size:15px">
-      <li data-en="Choose a situation below. Today shows the roof structure as it stands. Terrace only shows the roof without it.">Kies hieronder een situatie. Vandaag toont de opbouw zoals die er staat. Alleen dakterras toont het dak zonder opbouw.</li>
-      <li data-en="In part 1, choose a date and drag the time. The yellow dot shows where the sun is.">Kies in deel 1 een datum en versleep het tijdstip. De gele stip toont waar de zon staat.</li>
-      <li data-en="Look at the colours on the ground. Each shadow has the colour of the building that casts it: orange for our home, blue for no. 101, purple for Kloosterstraat 40 (dark purple is the 2025 raising). Red is the shadow of our roof structure.">Kijk naar de kleuren op de grond. Elke schaduw heeft de kleur van het gebouw dat hem werpt: oranje voor onze woning, blauw voor nr. 101, paars voor Kloosterstraat 40 (donkerpaars is de ophoging van 2025). Rood is de schaduw van onze opbouw.</li>
-      <li data-en="No red on the green garden means: the roof structure takes no sun from the garden of no. 101 at that moment.">Geen rood op de groene tuin betekent: de opbouw neemt op dat moment geen zon weg van de tuin van nr. 101.</li>
-      <li data-en="Step through the six dates, from February to December, and drag the time through each day. The red shadow never reaches the garden of no. 101, in any season.">Loop de zes data langs, van februari tot december, en versleep per dag het tijdstip. De rode schaduw bereikt de tuin van nr. 101 nooit, in geen enkel seizoen.</li>
-      <li data-en="In part 2, drag the viewer. Red in the drawings is the part of the roof structure that a person in the street can see.">Versleep in deel 2 de kijker. Rood in de tekeningen is het deel van de opbouw dat iemand op straat kan zien.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="card">
-  <div class="controls">
-    <div class="grp"><span data-en="Situation (applies to both studies)">Situatie (geldt voor beide studies)</span>
-      <div class="seg" id="scen"></div>
-    </div>
-  </div>
-  <p class="note" id="scenNote" style="margin-top:10px"></p>
-</section>
 
 <section class="study" id="bezonning">
   <h2 data-en="1. Sunlight">1. Bezonning</h2>
   <p class="lead" data-en="The plan shows where shadows fall for the chosen date and time. Each shadow has the colour of the building that casts it. Red is the shadow of our roof structure.">De plattegrond laat zien waar de schaduw valt op de gekozen datum en tijd. Elke schaduw heeft de kleur van het gebouw dat hem werpt. Rood is de schaduw van onze opbouw.</p>
   <div class="controls">
+    <div class="grp"><span data-en="Situation">Situatie</span><div class="seg scenseg"></div></div>
     <div class="grp"><span data-en="Date">Datum</span><div class="seg" id="dates"></div></div>
     <div class="grp slide"><span data-en="Time of day (local clock)">Tijdstip (kloktijd)</span>
       <div class="row"><input type="range" id="t" min="240" max="1320" step="5" value="720" aria-label="Tijdstip"><output id="tout" for="t">12:00</output></div>
     </div>
   </div>
+  <p class="note scenNote" style="margin-top:-6px"></p>
   <div class="stage">
     <figure class="draw">
       <canvas id="plan" width="1200" height="980" role="img" aria-label="Plattegrond met het noorden boven: gebouwen, de tuin van nr. 101 en de schaduwen."></canvas>
@@ -199,11 +162,13 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
   <h2 data-en="2. View from the street">2. Straatbeeld</h2>
   <p class="lead" data-en="A person on the Kloosterstraat looks at the corner extension. The brick parapet at the street hides what stands behind it. Move the viewer to see how much of the roof structure rises above the parapet.">Iemand op de Kloosterstraat kijkt naar de hoekaanbouw. De gemetselde borstwering aan de straat onttrekt wat erachter staat aan het zicht. Verplaats de kijker om te zien hoeveel van de opbouw boven de borstwering uitkomt.</p>
   <div class="controls">
+    <div class="grp"><span data-en="Situation">Situatie</span><div class="seg scenseg"></div></div>
     <div class="grp slide"><span data-en="Distance of the viewer from the facade">Afstand van de kijker tot de gevel</span>
       <div class="row"><input type="range" id="d" min="0.6" max="9.6" step="0.2" value="6" aria-label="Afstand tot de gevel"><output id="dout" for="d">6,0 m</output></div>
       <span id="dzone" style="text-transform:none;letter-spacing:0;font:400 14px/1.3 var(--body)"></span>
     </div>
   </div>
+  <p class="note scenNote" style="margin-top:-6px"></p>
   <div class="stage">
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
       <figure class="draw">
@@ -272,8 +237,45 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
   </div>
 </section>
 
-<section class="study">
-  <h2 data-en="Basis and limits">Uitgangspunten en beperkingen</h2>
+
+<section class="study" id="samenvatting">
+  <h2 data-en="Appendix A. Summary">Bijlage A. Samenvatting</h2>
+  <div class="claims">
+    <div class="claim">
+      <h2 data-en="1. Sunlight">1. Bezonning</h2>
+      <p id="claimSun">De opbouw staat aan de noordzijde van de naastgelegen tuin.</p>
+      <p><a href="#bezonning" data-en="Go to the sunlight study">Naar de bezonningsstudie</a></p>
+    </div>
+    <div class="claim">
+      <h2 data-en="2. View from the street">2. Straatbeeld</h2>
+      <p id="claimStreet">Het lange deel van de opbouw ligt 3,4 m terug van de straat.</p>
+      <p><a href="#straatbeeld" data-en="Go to the street view study">Naar de straatbeeldstudie</a></p>
+    </div>
+  </div>
+  <p class="sub" style="color:var(--ink)" data-en="A permit lets us insulate and install solar panels on what is already there.">Met een vergunning kunnen wij isoleren en zonnepanelen plaatsen op wat er al staat.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th data-en="What was examined">Wat is onderzocht</th><th data-en="Result for the roof structure as it stands today">Uitkomst voor de opbouw zoals die er nu staat</th></tr></thead>
+    <tbody id="impBody"></tbody>
+  </table></div>
+</section>
+
+<section class="study" id="leeswijzer">
+  <h2 data-en="Appendix B. How to read the simulation">Bijlage B. Zo leest u de simulatie</h2>
+  <div class="card">
+    <ol style="margin:0;padding-left:20px;font-size:15px">
+      <li data-en="Choose a situation. Today shows the roof structure as it stands. Terrace only shows the roof without it.">Kies een situatie. Vandaag toont de opbouw zoals die er staat. Alleen dakterras toont het dak zonder opbouw.</li>
+      <li data-en="In part 1, choose a date and drag the time. The yellow dot shows where the sun is.">Kies in deel 1 een datum en versleep het tijdstip. De gele stip toont waar de zon staat.</li>
+      <li data-en="Look at the colours on the ground. Each shadow has the colour of the building that casts it: orange for our home, blue for no. 101, purple for Kloosterstraat 40 (dark purple is the 2025 raising). Red is the shadow of our roof structure.">Kijk naar de kleuren op de grond. Elke schaduw heeft de kleur van het gebouw dat hem werpt: oranje voor onze woning, blauw voor nr. 101, paars voor Kloosterstraat 40 (donkerpaars is de ophoging van 2025). Rood is de schaduw van onze opbouw.</li>
+      <li data-en="No red on the green garden means: the roof structure takes no sun from the garden of no. 101 at that moment.">Geen rood op de groene tuin betekent: de opbouw neemt op dat moment geen zon weg van de tuin van nr. 101.</li>
+      <li data-en="Step through the six dates, from February to December, and drag the time through each day. The red shadow never reaches the garden of no. 101, in any season.">Loop de zes data langs, van februari tot december, en versleep per dag het tijdstip. De rode schaduw bereikt de tuin van nr. 101 nooit, in geen enkel seizoen.</li>
+      <li data-en="In part 2, drag the viewer. Red in the drawings is the part of the roof structure that a person in the street can see.">Versleep in deel 2 de kijker. Rood in de tekeningen is het deel van de opbouw dat iemand op straat kan zien.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="study" id="uitgangspunten">
+  <h2 data-en="Appendix C. Basis and limits">Bijlage C. Uitgangspunten en beperkingen</h2>
   <div class="cols">
     <div class="card">
       <h3 data-en="Measurements">Maten</h3>
@@ -595,9 +597,9 @@ function streetTable(){
 function sunAll(){ $('tout').textContent=hhmm(cur.min); drawPlan(); drawChart(); }
 function streetAll(){ streetRead(); drawSect(); drawElev(); }
 function buildSegs(){
-  $('scen').innerHTML=SCEN.map(s=>'<button type="button" data-s="'+s[0]+'" aria-pressed="'+(s[0]===cur.scen)+'">'+L(s[1],s[2])+'</button>').join('');
+  const sh=SCEN.map(s=>'<button type="button" data-s="'+s[0]+'" aria-pressed="'+(s[0]===cur.scen)+'">'+L(s[1],s[2])+'</button>').join(''); document.querySelectorAll('.scenseg').forEach(e=>e.innerHTML=sh);
   $('dates').innerHTML=DATES.map(D=>'<button type="button" data-d="'+D.id+'" aria-pressed="'+(D.id===cur.date.id)+'">'+L(D.nl,D.en)+'</button>').join('');
-  $('scenNote').textContent=L(SCEN_NOTE[cur.scen][0],SCEN_NOTE[cur.scen][1]);
+  document.querySelectorAll('.scenNote').forEach(e=>e.textContent=L(SCEN_NOTE[cur.scen][0],SCEN_NOTE[cur.scen][1]));
 }
 function sumFor(sc){ if(!sunCache[sc]) sunCache[sc]=DATES.map(D=>({D,g:daySummary(D,sc),w0:wallSummary(D,sc,0.3,2.8),w1:wallSummary(D,sc,3.6,6.0)})); return sunCache[sc]; }
 function variantBlock(){
@@ -633,7 +635,14 @@ function impactTable(){
    [L('Zicht vanaf de straat: verhoogd dakdeel','View from the street: raised section'),L('verborgen achter de borstwering tot ','hidden behind the parapet up to ')+num(threshold(T+H_RISE),1)+' m'+L(' afstand',' away')+' ('+zone(threshold(T+H_RISE))+')']];
   $('impBody').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td style="text-align:left;font-family:var(--body)">'+r[1]+'</td></tr>').join('');
 }
-function everything(){ buildSegs(); sunTable(); streetTable(); variantBlock(); impactTable(); sunAll(); streetAll(); }
+function keyFinding(){
+  const t=sumFor('today'), ours=Math.max(...t.map(r=>Math.max(r.g.share,r.w0.share,r.w1.share)));
+  $('keyFinding').textContent=ours<0.05
+   ?L('Kernbevinding: de opbouw neemt geen zon weg bij de buren, dus de berging of het verhoogde dakdeel weghalen, of de hele opbouw, levert hen geen zon op; het neemt alleen de afscherming weg tussen ons dakterras en het balkon van nr. 101-rood en de tuin van nr. 101-zwart.',
+      'Key finding: the roof structure takes no sun from the neighbours, so removing the shed, the raised section or the whole structure gains them no sunlight; it only takes away the screen between our roof terrace and the balcony of no. 101-rood and the garden of no. 101-zwart.')
+   :L('Kernbevinding: de opbouw neemt hooguit '+pc(ours)+' van de zon weg bij de buren op de zes toetsdata.','Key finding: the roof structure takes at most '+pc(ours)+' of the sun from the neighbours on the six study dates.');
+}
+function everything(){ keyFinding(); buildSegs(); sunTable(); streetTable(); variantBlock(); impactTable(); sunAll(); streetAll(); }
 function setLang(l){
   lang=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(el=>{ if(el.dataset.nl===undefined) el.dataset.nl=el.innerHTML; el.innerHTML=l==='en'?el.dataset.en:el.dataset.nl; });
@@ -643,7 +652,7 @@ function setLang(l){
   everything();
 }
 $('lang').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setLang(b.dataset.l); });
-$('scen').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cur.scen=b.dataset.s; everything(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('.scenseg button'); if(!b) return; cur.scen=b.dataset.s; everything(); });
 $('dates').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cur.date=DATES.find(D=>D.id===b.dataset.d); buildSegs(); sunAll(); });
 $('t').addEventListener('input',e=>{ cur.min=+e.target.value; sunAll(); });
 $('d').addEventListener('input',e=>{ cur.d=+e.target.value; streetAll(); });
