@@ -231,6 +231,20 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
   </div>
 </section>
 
+<section class="study" id="variant">
+  <h2 data-en="3. What does the variant change?">3. Wat verandert de variant?</h2>
+  <p class="lead" data-en="The variant removes the shed at the street and lowers the raised section. This table sets it beside the present situation for the two points raised by urban planning.">De variant haalt de berging aan de straat weg en verlaagt het verhoogde dakdeel. Deze tabel zet de variant naast de huidige situatie voor de twee punten die stedenbouw heeft genoemd.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th data-en="Today">Vandaag</th><th data-en="Variant">Variant</th></tr></thead>
+    <tbody id="varBody"></tbody>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h3 data-en="Sunlight">Bezonning</h3><p id="varSun"></p></div>
+    <div class="card"><h3 data-en="View from the street">Straatbeeld</h3><p id="varStreet"></p></div>
+    <div class="card"><h3 data-en="What it costs the home">Wat het de woning kost</h3><p data-en="Without the shed the home loses its storage space. Without the raised section the roof is harder to reach.">Zonder de berging verliest de woning haar bergruimte. Zonder het verhoogde dakdeel is het dak moeilijker bereikbaar.</p></div>
+  </div>
+</section>
+
 <section class="study">
   <h2 data-en="Basis and limits">Uitgangspunten en beperkingen</h2>
   <div class="cols">
@@ -351,12 +365,12 @@ const num=(x,dg)=>{ const s=x.toFixed(dg); return lang==='en'?s:s.replace('.',',
 const pc=x=>x<0.05?'0%':num(x,1)+'%';
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const $=id=>document.getElementById(id);
-const SCEN=[['terrace','Alleen dakterras (1988)','Terrace only (1988)'],['today','Vandaag','Today'],['proposal','Voorstel','Proposal'],['noshed','Variant zonder berging','Variant without shed']];
+const SCEN=[['terrace','Alleen dakterras (1988)','Terrace only (1988)'],['today','Vandaag','Today'],['proposal','Voorstel','Proposal'],['noshed','Variant: zonder berging en verhoging','Variant: no shed, no raised section']];
 const SCEN_NOTE={
  terrace:['Aanbouw met rondom een borstwering, zonder opbouw. Zo staat het op de gewaarmerkte tekening van 1988.','Extension with a parapet all round and nothing on the roof, as on the stamped 1988 drawing.'],
  today:['De huidige situatie: berging aan de straat, lang deel erachter, verhoogd dakdeel tegen het hoofdgebouw.','The present situation: shed at the street, long part behind it, raised section against the main house.'],
  proposal:['Het verhoogde dakdeel wordt verlaagd van 2,77 m naar 2,21 m boven het terras. De rest blijft.','The raised section is lowered from 2.77 m to 2.21 m above the terrace. The rest stays.'],
- noshed:['Als het voorstel, en ook de berging aan de straat verdwijnt. Het lange deel met de trap blijft.','As the proposal, and the shed at the street is removed as well. The long part with the stair stays.']};
+ noshed:['De berging aan de straat verdwijnt en het verhoogde dakdeel wordt verlaagd naar 2,21 m. Alleen het lange deel met de trap blijft.','The shed at the street is removed and the raised section is lowered to 2.21 m. Only the long part with the stair stays.']};
 let cur={date:DATES[2],scen:'today',min:720,d:6};
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function rgba(hex,a){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return [n>>16&255,n>>8&255,n&255,Math.round(a*255)];}
@@ -534,7 +548,28 @@ function buildSegs(){
   $('dates').innerHTML=DATES.map(D=>'<button type="button" data-d="'+D.id+'" aria-pressed="'+(D.id===cur.date.id)+'">'+L(D.nl,D.en)+'</button>').join('');
   $('scenNote').textContent=L(SCEN_NOTE[cur.scen][0],SCEN_NOTE[cur.scen][1]);
 }
-function everything(){ buildSegs(); sunTable(); streetTable(); sunAll(); streetAll(); }
+function sumFor(sc){ if(!sunCache[sc]) sunCache[sc]=DATES.map(D=>({D,g:daySummary(D,sc),w0:wallSummary(D,sc,0.3,2.8),w1:wallSummary(D,sc,3.6,6.0)})); return sunCache[sc]; }
+function variantBlock(){
+  const mx=(r,f)=>Math.max(...r.map(f)), a=sumFor('today'), b=sumFor('noshed');
+  const ga=mx(a,r=>r.g.share), gb=mx(b,r=>r.g.share), wa=Math.max(mx(a,r=>r.w0.share),mx(a,r=>r.w1.share)), wb=Math.max(mx(b,r=>r.w0.share),mx(b,r=>r.w1.share));
+  const cm=x=>x<0.005?'0 cm':Math.round(x*100)+' cm', th=x=>L('vanaf ','from ')+num(x,1)+' m';
+  const vis=(d,sc)=>{ const t=street(d,sc); return cm(t.long+t.rise); };
+  const rows=[
+   [L('Zon weggenomen van tuin nr. 101 (hoogste van zes data)','Sun taken from garden of no. 101 (highest of six dates)'),pc(ga),pc(gb)],
+   [L('Zon weggenomen van achtergevel nr. 101 (hoogste van zes data)','Sun taken from rear wall of no. 101 (highest of six dates)'),pc(wa),pc(wb)],
+   [L('Opbouw direct aan de straat','Structure directly at the street'),Math.round((H_SHED-PAR)*100)+' cm × '+num(1.70,2)+' m',L('geen','none')],
+   [L('Rest van de opbouw zichtbaar','Rest of the structure visible'),th(threshold(T+H_RISE)),th(threshold(T+H_LONG))],
+   [L('Zichtbaar boven de borstwering op 9 m','Visible above the parapet at 9 m'),vis(9,'today'),vis(9,'noshed')],
+   [L('Zichtbaar boven de borstwering op 12 m','Visible above the parapet at 12 m'),vis(12,'today'),vis(12,'noshed')],
+   [L('Zichtbaar boven de borstwering op 15 m','Visible above the parapet at 15 m'),vis(15,'today'),vis(15,'noshed')]];
+  $('varBody').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+  const same=Math.abs(ga-gb)<0.05&&Math.abs(wa-wb)<0.05;
+  $('varSun').textContent=same?L('Geen verschil. De opbouw neemt nu '+pc(Math.max(ga,wa))+' van de zon weg bij nr. 101, en in de variant ook. Voor de bezonning levert weghalen niets op.','No difference. The roof structure takes '+pc(Math.max(ga,wa))+' of the sun at no. 101 today, and the same in the variant. For sunlight, removing them gains nothing.')
+    :L('De variant verlaagt het hoogste aandeel weggenomen zon van '+pc(Math.max(ga,wa))+' naar '+pc(Math.max(gb,wb))+'.','The variant lowers the highest share of sun taken from '+pc(Math.max(ga,wa))+' to '+pc(Math.max(gb,wb))+'.');
+  $('varStreet').textContent=L('Hier zit het verschil. De berging verdwijnt uit de gevel aan de straat, en de rest wordt pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m in plaats van '+num(threshold(T+H_RISE),1)+' m. Op 12 m afstand komt er '+vis(12,'noshed')+' boven de borstwering uit in plaats van '+vis(12,'today')+'.',
+    'This is where the difference is. The shed disappears from the street front, and the rest only shows from '+num(threshold(T+H_LONG),1)+' m instead of '+num(threshold(T+H_RISE),1)+' m. At 12 m, '+vis(12,'noshed')+' rises above the parapet instead of '+vis(12,'today')+'.');
+}
+function everything(){ buildSegs(); sunTable(); streetTable(); variantBlock(); sunAll(); streetAll(); }
 function setLang(l){
   lang=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(el=>{ if(el.dataset.nl===undefined) el.dataset.nl=el.innerHTML; el.innerHTML=l==='en'?el.dataset.en:el.dataset.nl; });
