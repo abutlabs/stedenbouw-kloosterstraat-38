@@ -198,14 +198,15 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
   <p class="lead" data-en="A person on the Kloosterstraat looks at the corner extension. The brick parapet at the street hides what stands behind it. Move the viewer to see how much of the roof structure rises above the parapet.">Iemand op de Kloosterstraat kijkt naar de hoekaanbouw. De gemetselde borstwering aan de straat onttrekt wat erachter staat aan het zicht. Verplaats de kijker om te zien hoeveel van de opbouw boven de borstwering uitkomt.</p>
   <div class="controls">
     <div class="grp slide"><span data-en="Distance of the viewer from the facade">Afstand van de kijker tot de gevel</span>
-      <div class="row"><input type="range" id="d" min="1" max="16" step="0.5" value="6" aria-label="Afstand tot de gevel"><output id="dout" for="d">6,0 m</output></div>
+      <div class="row"><input type="range" id="d" min="0.6" max="9.6" step="0.2" value="6" aria-label="Afstand tot de gevel"><output id="dout" for="d">6,0 m</output></div>
+      <span id="dzone" style="text-transform:none;letter-spacing:0;font:400 14px/1.3 var(--body)"></span>
     </div>
   </div>
   <div class="stage">
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
       <figure class="draw">
         <canvas id="sect" width="1200" height="520" role="img" aria-label="Doorsnede dwars op de Kloosterstraat met de kijker, de borstwering en de opbouw."></canvas>
-        <figcaption data-en="Section across the Kloosterstraat through the terrace and the long part. The dashed line is the sight line over the parapet.">Doorsnede dwars op de Kloosterstraat, over het terras en het lange deel. De stippellijn is de zichtlijn over de borstwering.</figcaption>
+        <figcaption data-en="Section across the Kloosterstraat through the terrace and the long part. The dashed line is the sight line over the parapet. Street widths are estimated.">Doorsnede dwars op de Kloosterstraat, over het terras en het lange deel. De stippellijn is de zichtlijn over de borstwering. De breedtes van de straat zijn geschat.</figcaption>
       </figure>
       <figure class="draw">
         <canvas id="elev" width="1200" height="520" role="img" aria-label="Gevelaanzicht aan de Kloosterstraat met het zichtbare deel van de opbouw."></canvas>
@@ -242,10 +243,10 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
     </div>
   </div>
   <div>
-    <h3 style="font-size:20px" data-en="Visible height at fixed distances">Zichtbare hoogte op vaste afstanden</h3>
-    <p class="note" style="margin:4px 0 10px" data-en="Centimetres rising above the parapet for a viewer with an eye height of 1.60 m, standing straight in front of the extension.">Centimeters die boven de borstwering uitkomen voor een kijker met een ooghoogte van 1,60 m, recht voor de aanbouw.</p>
+    <h3 style="font-size:20px" data-en="Visible height from four places in the street">Zichtbare hoogte vanaf vier plekken in de straat</h3>
+    <p class="note" style="margin:4px 0 10px" data-en="Centimetres rising above the parapet for a viewer with an eye height of 1.60 m, standing straight in front of the extension. Distances are measured from the facade of the extension.">Centimeters die boven de borstwering uitkomen voor een kijker met een ooghoogte van 1,60 m, recht voor de aanbouw. Afstanden zijn gemeten vanaf de gevel van de aanbouw.</p>
     <div class="tw"><table>
-      <thead><tr><th data-en="Distance from the facade">Afstand tot de gevel</th><th data-en="Long part">Lange deel</th><th data-en="Raised section, today">Verhoogd dakdeel, nu</th><th data-en="Raised section, proposal">Verhoogd dakdeel, voorstel</th><th data-en="Shed">Berging</th></tr></thead>
+      <thead><tr><th data-en="Where the viewer stands">Waar de kijker staat</th><th data-en="Long part">Lange deel</th><th data-en="Raised section, today">Verhoogd dakdeel, nu</th><th data-en="Raised section, proposal">Verhoogd dakdeel, voorstel</th><th data-en="Shed">Berging</th></tr></thead>
       <tbody id="stBody"></tbody>
     </table></div>
   </div>
@@ -290,7 +291,7 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
         <li data-en="Kloosterstraat 40 is estimated from photos: about 9 m high now, roughly level with the main house, and about 6.5 m before it was raised in 2025. A permit for that raising was granted in 2024 (Kloosterstraat 40-RD, case 0392-2024-0011359). The permitted heights should replace these estimates.">Kloosterstraat 40 is geschat van foto's: nu circa 9 m hoog, ongeveer gelijk aan het hoofdgebouw, en circa 6,5 m vóór de ophoging in 2025. Voor die ophoging is in 2024 een omgevingsvergunning verleend (Kloosterstraat 40-RD, zaak 0392-2024-0011359). De vergunde hoogtes horen deze schattingen te vervangen.</li>
         <li data-en="The two main houses are one block of 9 m. Buildings further east and south are left out.">De twee hoofdgebouwen zijn één blok van 9 m. Bebouwing verder naar het oosten en zuiden is weggelaten.</li>
         <li data-en="The rear wall of no. 101 is a plain wall, without its real window positions.">De achtergevel van nr. 101 is een vlakke wand, zonder de werkelijke raamposities.</li>
-        <li data-en="The street view assumes a viewer straight in front of the extension. The width of the street has not been measured.">Het straatbeeld gaat uit van een kijker recht voor de aanbouw. De breedte van de straat is niet gemeten.</li>
+        <li data-en="The street view assumes a viewer straight in front of the extension. The street profile is estimated: pavement 1.8 m, carriageway 6.0 m, pavement 1.8 m. Measured widths should replace these.">Het straatbeeld gaat uit van een kijker recht voor de aanbouw. Het straatprofiel is geschat: trottoir 1,8 m, rijbaan 6,0 m, trottoir 1,8 m. Gemeten breedtes horen deze te vervangen.</li>
         <li data-en="A formal study needs surveyed heights and a 3D model of the surroundings.">Een formele studie vraagt ingemeten hoogtes en een 3D-model van de omgeving.</li>
       </ul>
     </div>
@@ -369,6 +370,8 @@ function wallSummary(D,scen,z0,z1){
   return {share:(l+o)>0?o/(l+o)*100:0, shareNb:(l+b)>0?b/(l+b)*100:0};
 }
 /* street view: height hidden behind the parapet at the front face of the long part, for a viewer at distance d from the facade */
+/* street profile, measured from the facade of the extension; estimated, to be replaced by measured widths */
+const SW_NEAR=1.8, ROAD=6.0, SW_FAR=1.8, STREET_W=SW_NEAR+ROAD+SW_FAR;
 function hideAt(d,front){ return front+SETBACK*(front-EYE)/d; }
 function street(d,scen){
   const par=T+PAR, hid=hideAt(d,par), hasRoof=scen!=='terrace', shed=hasRoof&&scen!=='noshed';
@@ -392,6 +395,7 @@ const SCEN_NOTE={
  proposal:['Het verhoogde dakdeel wordt verlaagd van 2,77 m naar 2,21 m boven het terras. De rest blijft.','The raised section is lowered from 2.77 m to 2.21 m above the terrace. The rest stays.'],
  noshed:['De berging aan de straat verdwijnt en het verhoogde dakdeel wordt verlaagd naar 2,21 m. Alleen het lange deel met de trap blijft.','The shed at the street is removed and the raised section is lowered to 2.21 m. Only the long part with the stair stays.']};
 let cur={date:DATES[2],scen:'today',min:720,d:6};
+const zone=d=>d>STREET_W+0.001?L('verder dan de overzijde van de straat','beyond the far side of the street'):d>SW_NEAR+ROAD?L('trottoir overzijde','far pavement'):d>SW_NEAR?L('rijbaan','carriageway'):L('trottoir voor de aanbouw','pavement in front of the extension');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function rgba(hex,a){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return [n>>16&255,n>>8&255,n&255,Math.round(a*255)];}
 const F=(w,sz)=>w+' '+sz+'px "IBM Plex Sans",sans-serif', FM=sz=>'400 '+sz+'px "IBM Plex Mono",monospace';
@@ -475,35 +479,40 @@ function sunTable(){
 
 /* ---------- street view ---------- */
 function drawSect(){
-  const c=$('sect').getContext('2d'), W=1200,H=520, ink=css('--ink'), mute=css('--mute'), red=css('--extra'), bcol=css('--own');
-  const s=street(cur.d,cur.scen), sc=46, x0=880, gy=H-56;         /* x0 = facade line; street to the left */
-  const X=u=>x0+u*sc*1, Y=h=>gy-h*sc, par=T+PAR, hasRoof=cur.scen!=='terrace';
+  const c=$('sect').getContext('2d'), W=1200,H=520, ink=css('--ink'), mute=css('--mute'), red=css('--extra'), bcol=css('--own'), line=css('--line');
+  const s=street(cur.d,cur.scen), sc=60, x0=840, gy=H-70, X=u=>x0+u*sc, Y=h=>gy-h*sc, par=T+PAR, hasRoof=cur.scen!=='terrace';
+  const xs=d=>x0-d*sc, curb=0.12;
   c.clearRect(0,0,W,H); c.fillStyle=css('--panel'); c.fillRect(0,0,W,H);
-  const xs=d=>x0-d*sc;
+  /* far side of the street */
+  c.fillStyle=css('--build'); c.fillRect(0,0,xs(STREET_W),gy); c.strokeStyle=mute; c.lineWidth=2; c.setLineDash([6,5]); c.beginPath(); c.moveTo(xs(STREET_W),0); c.lineTo(xs(STREET_W),gy); c.stroke(); c.setLineDash([]);
+  /* street profile: pavement, carriageway, pavement */
+  c.fillStyle=line; c.fillRect(xs(SW_NEAR),Y(curb),SW_NEAR*sc,curb*sc); c.fillRect(xs(STREET_W),Y(curb),SW_FAR*sc,curb*sc);
   c.strokeStyle=ink; c.lineWidth=2; c.beginPath(); c.moveTo(0,gy); c.lineTo(W,gy); c.stroke();
-  /* extension body + parapet */
-  c.fillStyle=bcol; c.fillRect(X(0),Y(T),SETBACK*sc+2.32*sc,T*sc); c.fillRect(X(0),Y(par),0.25*sc,PAR*sc);
+  c.strokeStyle=mute; c.lineWidth=1.5; for(const d of [SW_NEAR,SW_NEAR+ROAD]){ c.beginPath(); c.moveTo(xs(d),gy); c.lineTo(xs(d),gy+44); c.stroke(); }
+  c.fillStyle=mute; c.font=F('400',21); c.textAlign='center';
+  c.fillText(L('trottoir','pavement'),xs(SW_NEAR/2),gy+28); c.fillText(num(SW_NEAR,1)+' m',xs(SW_NEAR/2),gy+54);
+  c.fillText(L('rijbaan','carriageway'),xs(SW_NEAR+ROAD/2),gy+28); c.fillText(num(ROAD,1)+' m',xs(SW_NEAR+ROAD/2),gy+54);
+  c.fillText(L('trottoir','pavement'),xs(STREET_W-SW_FAR/2),gy+28); c.fillText(num(SW_FAR,1)+' m',xs(STREET_W-SW_FAR/2),gy+54);
+  c.fillText(L('overzijde','far side'),xs(STREET_W)/2,gy-200);
+  /* extension, parapet, long part, raised section */
+  c.strokeStyle=ink; c.lineWidth=2;
+  c.fillStyle=bcol; c.fillRect(X(0),Y(T),5.74*sc,T*sc); c.fillRect(X(0),Y(par),0.25*sc,PAR*sc);
   c.strokeRect(X(0),Y(T),5.74*sc,T*sc); c.strokeRect(X(0),Y(par),0.25*sc,PAR*sc);
-  /* long part and raised section */
   if(hasRoof){
     const top=T+H_LONG, rt=T+riseH(cur.scen);
     c.fillStyle=bcol; c.fillRect(X(SETBACK),Y(top),2.32*sc,H_LONG*sc); c.strokeRect(X(SETBACK),Y(top),2.32*sc,H_LONG*sc);
     if(rt>top){ c.setLineDash([6,5]); c.strokeRect(X(SETBACK),Y(rt),2.32*sc,(rt-top)*sc); c.setLineDash([]); }
-    const vis0=Math.max(s.hid,T);
     if(s.long>0||s.rise>0){ c.fillStyle=red; c.globalAlpha=.75; const t2=s.rise>0?rt:top; c.fillRect(X(SETBACK),Y(t2),2.32*sc,(t2-Math.max(s.hid,T))*sc); c.globalAlpha=1; }
   }
-  /* viewer */
-  const vx=xs(cur.d); c.strokeStyle=ink; c.lineWidth=3; c.beginPath(); c.moveTo(vx,gy); c.lineTo(vx,Y(1.45)); c.stroke(); c.beginPath(); c.arc(vx,Y(EYE),9,0,7); c.fillStyle=ink; c.fill();
-  /* sight line */
-  const far=6.4, hf=par+far*(par-EYE)/cur.d; c.strokeStyle=css('--sun'); c.lineWidth=3; c.setLineDash([9,7]); c.beginPath(); c.moveTo(vx,Y(EYE)); c.lineTo(X(0),Y(par)); c.lineTo(X(far)*1,Y(hf)); c.stroke(); c.setLineDash([]);
-  /* labels */
-  c.fillStyle=mute; c.font=F('400',24); c.textAlign='center';
-  c.fillText(L('Kloosterstraat','Kloosterstraat'),(vx+x0)/2,gy+36);
-  c.fillText(L('kijker, ooghoogte 1,60 m','viewer, eye height 1.60 m'),Math.max(190,vx),Y(EYE)-26);
-  c.textAlign='left'; c.fillStyle=ink; c.font=F('500',23);
-  c.textAlign='right'; c.fillText(L('borstwering ','parapet ')+num(par,2),X(0)-10,Y(par)+8); c.textAlign='left';
-  c.fillText(L('terras ','terrace ')+num(T,2),X(0.5),Y(T)+26);
-  if(hasRoof){ c.fillText(L('lange deel ','long part ')+num(T+H_LONG,2),X(SETBACK)+6,Y(T+H_LONG)+26); if(riseH(cur.scen)>H_LONG){ c.fillStyle=mute; c.fillText(L('verhoogd ','raised ')+num(T+H_RISE,2),X(SETBACK)+6,Y(T+H_RISE)-8); } }
+  /* viewer and sight line */
+  const vx=xs(cur.d), g0=(cur.d<=SW_NEAR||cur.d>SW_NEAR+ROAD)?curb:0;
+  c.strokeStyle=ink; c.lineWidth=3; c.beginPath(); c.moveTo(vx,Y(g0)); c.lineTo(vx,Y(1.45)); c.stroke(); c.beginPath(); c.arc(vx,Y(EYE),9,0,7); c.fillStyle=ink; c.fill();
+  const far=5.9, hf=par+far*(par-EYE)/cur.d; c.strokeStyle=css('--sun'); c.lineWidth=3; c.setLineDash([9,7]); c.beginPath(); c.moveTo(vx,Y(EYE)); c.lineTo(X(0),Y(par)); c.lineTo(X(far),Y(hf)); c.stroke(); c.setLineDash([]);
+  c.fillStyle=mute; c.font=F('400',22); c.textAlign='center';
+  c.fillText(L('kijker, oog op 1,60 m','viewer, eye at 1.60 m'),Math.min(Math.max(170,vx),x0-190),Y(EYE)-24);
+  c.fillStyle=ink; c.font=F('500',22); c.textAlign='right'; c.fillText(L('borstwering ','parapet ')+num(par,2),X(0)-10,Y(par)+8); c.textAlign='left';
+  c.fillText(L('terras ','terrace ')+num(T,2),X(0.5),Y(T)+28);
+  if(hasRoof){ c.fillText(L('lange deel ','long part ')+num(T+H_LONG,2),X(SETBACK)+6,Y(T+H_LONG)+28); if(riseH(cur.scen)>H_LONG){ c.fillStyle=mute; c.fillText(L('verhoogd ','raised ')+num(T+H_RISE,2),X(SETBACK)+6,Y(T+H_RISE)-8); } }
 }
 function drawElev(){
   const c=$('elev').getContext('2d'), W=1200,H=520, ink=css('--ink'), mute=css('--mute'), red=css('--extra'), bcol=css('--build');
@@ -548,17 +557,18 @@ function streetRead(){
   else if(hidden&&cur.scen==='noshed'){ st.className='pill ok'; st.textContent=L('niets zichtbaar vanaf hier','nothing visible from here'); }
   else if(hidden){ st.className='pill ok'; st.textContent=L('alleen de berging zichtbaar','only the shed is visible'); }
   else { st.className='pill warn'; st.textContent=L('deel van de opbouw zichtbaar','part of the roof structure visible'); }
-  const th=x=>L('vanaf ','from ')+num(x,1)+' m';
+  const th=x=>x>STREET_W?L('niet vanaf de straat','not from the street'):L('vanaf ','from ')+num(x,1)+' m ('+zone(x)+')';
   $('thLong').textContent=th(threshold(T+H_LONG)); $('thRise').textContent=th(threshold(T+H_RISE));
   $('pHouse').textContent=L('circa ','about ')+num(9,1)+' m'; $('pNb').textContent=L('circa ','about ')+num(NB_NOW,1)+' m'; $('pPar').textContent=num(T+PAR,2)+' m'; $('pShed').textContent=num(T+H_SHED,2)+' m';
-  $('dout').textContent=num(cur.d,1)+' m';
+  $('dout').textContent=num(cur.d,1)+' m'; $('dzone').textContent=zone(cur.d);
 }
 function streetTable(){
   const cm=x=>x<0.005?'0 cm':Math.round(x*100)+' cm';
-  $('stBody').innerHTML=[3,6,9,12,15].map(d=>{ const a=street(d,'today'), b=street(d,'proposal'); return '<tr><td>'+d+' m</td><td>'+cm(a.long)+'</td><td>'+cm(a.long+a.rise)+'</td><td>'+cm(b.long+b.rise)+'</td><td>'+Math.round((H_SHED-PAR)*100)+' cm</td></tr>'; }).join('');
+  const POS=[[1.0,L('Trottoir voor de aanbouw','Pavement in front of the extension')],[SW_NEAR+ROAD/2,L('Midden van de rijbaan','Middle of the carriageway')],[STREET_W-SW_FAR/2,L('Trottoir overzijde','Far pavement')],[STREET_W,L('Tegen de gevel aan de overzijde','Against the facade on the far side')]];
+  $('stBody').innerHTML=POS.map(([d,nm])=>{ const a=street(d,'today'), b=street(d,'proposal'); return '<tr><td>'+nm+' ('+num(d,1)+' m)</td><td>'+cm(a.long)+'</td><td>'+cm(a.long+a.rise)+'</td><td>'+cm(b.long+b.rise)+'</td><td>'+Math.round((H_SHED-PAR)*100)+' cm</td></tr>'; }).join('');
   $('claimStreet').innerHTML=L(
-   '<strong>Het lange deel van de opbouw ligt 3,4 m terug van de straat en gaat schuil achter de borstwering.</strong> Recht voor de aanbouw is het pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m afstand. Aan de straat zelf staat alleen de berging: 1,70 m breed en '+Math.round((H_SHED-PAR)*100)+' cm boven de borstwering, tussen een hoofdgebouw van circa 9 m en Kloosterstraat 40 van circa 9 m.',
-   '<strong>The long part of the roof structure lies 3.4 m back from the street and is hidden behind the parapet.</strong> Straight in front of the extension it only shows from '+num(threshold(T+H_LONG),1)+' m away. At the street itself only the shed stands: 1.70 m wide and '+Math.round((H_SHED-PAR)*100)+' cm above the parapet, between a main house of about 9 m and Kloosterstraat 40 at about 9 m.');
+   '<strong>Het lange deel van de opbouw ligt 3,4 m terug van de straat en gaat schuil achter de borstwering.</strong> Recht voor de aanbouw is het pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m afstand: '+zone(threshold(T+H_LONG))+'. Aan de straat zelf staat alleen de berging: 1,70 m breed en '+Math.round((H_SHED-PAR)*100)+' cm boven de borstwering, tussen een hoofdgebouw van circa 9 m en Kloosterstraat 40 van circa 9 m.',
+   '<strong>The long part of the roof structure lies 3.4 m back from the street and is hidden behind the parapet.</strong> Straight in front of the extension it only shows from '+num(threshold(T+H_LONG),1)+' m away: '+zone(threshold(T+H_LONG))+'. At the street itself only the shed stands: 1.70 m wide and '+Math.round((H_SHED-PAR)*100)+' cm above the parapet, between a main house of about 9 m and Kloosterstraat 40 at about 9 m.');
 }
 
 /* ---------- wiring ---------- */
@@ -580,15 +590,15 @@ function variantBlock(){
    [L('Zon weggenomen van achtergevel nr. 101 (hoogste van zes data)','Sun taken from rear wall of no. 101 (highest of six dates)'),pc(wa),pc(wb)],
    [L('Opbouw direct aan de straat','Structure directly at the street'),Math.round((H_SHED-PAR)*100)+' cm × '+num(1.70,2)+' m',L('geen','none')],
    [L('Rest van de opbouw zichtbaar','Rest of the structure visible'),th(threshold(T+H_RISE)),th(threshold(T+H_LONG))],
-   [L('Zichtbaar boven de borstwering op 9 m','Visible above the parapet at 9 m'),vis(9,'today'),vis(9,'noshed')],
-   [L('Zichtbaar boven de borstwering op 12 m','Visible above the parapet at 12 m'),vis(12,'today'),vis(12,'noshed')],
-   [L('Zichtbaar boven de borstwering op 15 m','Visible above the parapet at 15 m'),vis(15,'today'),vis(15,'noshed')]];
+   [L('Zichtbaar boven de borstwering vanaf het midden van de rijbaan','Visible above the parapet from the middle of the carriageway'),vis(SW_NEAR+ROAD/2,'today'),vis(SW_NEAR+ROAD/2,'noshed')],
+   [L('Zichtbaar boven de borstwering vanaf het trottoir aan de overzijde','Visible above the parapet from the far pavement'),vis(STREET_W-SW_FAR/2,'today'),vis(STREET_W-SW_FAR/2,'noshed')],
+   [L('Zichtbaar boven de borstwering vanaf de gevel aan de overzijde','Visible above the parapet from the facade on the far side'),vis(STREET_W,'today'),vis(STREET_W,'noshed')]];
   $('varBody').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
   const same=Math.abs(ga-gb)<0.05&&Math.abs(wa-wb)<0.05;
   $('varSun').textContent=same?L('Geen verschil. De opbouw neemt nu '+pc(Math.max(ga,wa))+' van de zon weg bij nr. 101, en in de variant ook. Voor de bezonning levert weghalen niets op.','No difference. The roof structure takes '+pc(Math.max(ga,wa))+' of the sun at no. 101 today, and the same in the variant. For sunlight, removing them gains nothing.')
     :L('De variant verlaagt het hoogste aandeel weggenomen zon van '+pc(Math.max(ga,wa))+' naar '+pc(Math.max(gb,wb))+'.','The variant lowers the highest share of sun taken from '+pc(Math.max(ga,wa))+' to '+pc(Math.max(gb,wb))+'.');
-  $('varStreet').textContent=L('Hier zit het verschil. De berging verdwijnt uit de gevel aan de straat, en de rest wordt pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m in plaats van '+num(threshold(T+H_RISE),1)+' m. Op 12 m afstand komt er '+vis(12,'noshed')+' boven de borstwering uit in plaats van '+vis(12,'today')+'.',
-    'This is where the difference is. The shed disappears from the street front, and the rest only shows from '+num(threshold(T+H_LONG),1)+' m instead of '+num(threshold(T+H_RISE),1)+' m. At 12 m, '+vis(12,'noshed')+' rises above the parapet instead of '+vis(12,'today')+'.');
+  $('varStreet').textContent=L('Hier zit het verschil. De berging verdwijnt uit de gevel aan de straat, en de rest wordt pas zichtbaar vanaf '+num(threshold(T+H_LONG),1)+' m in plaats van '+num(threshold(T+H_RISE),1)+' m. Vanaf het trottoir aan de overzijde komt er '+vis(STREET_W-SW_FAR/2,'noshed')+' boven de borstwering uit in plaats van '+vis(STREET_W-SW_FAR/2,'today')+'.',
+    'This is where the difference is. The shed disappears from the street front, and the rest only shows from '+num(threshold(T+H_LONG),1)+' m instead of '+num(threshold(T+H_RISE),1)+' m. From the far pavement, '+vis(STREET_W-SW_FAR/2,'noshed')+' rises above the parapet instead of '+vis(STREET_W-SW_FAR/2,'today')+'.');
 }
 function impactTable(){
   const t=sumFor('today'), mx=f=>Math.max(...t.map(f)), six=L(' op alle zes toetsdata',' on all six study dates');
@@ -599,8 +609,8 @@ function impactTable(){
    [L('Zon op de achtergevel van nr. 101, verdieping','Sun on the rear wall of no. 101, first floor'),share(mx(r=>r.w1.share))],
    [L('Waar de schaduw van de opbouw valt','Where the shadow of the roof structure falls'),L('op het eigen terras en op de Kloosterstraat','on our own terrace and on the Kloosterstraat')],
    [L('Zicht vanaf de straat: berging','View from the street: shed'),L('zichtbaar, ','visible, ')+Math.round((H_SHED-PAR)*100)+' cm × '+num(1.70,2)+' m'+L(' boven de borstwering',' above the parapet')],
-   [L('Zicht vanaf de straat: lange deel','View from the street: long part'),L('verborgen achter de borstwering tot ','hidden behind the parapet up to ')+num(threshold(T+H_LONG),1)+' m'+L(' afstand',' away')],
-   [L('Zicht vanaf de straat: verhoogd dakdeel','View from the street: raised section'),L('verborgen achter de borstwering tot ','hidden behind the parapet up to ')+num(threshold(T+H_RISE),1)+' m'+L(' afstand',' away')]];
+   [L('Zicht vanaf de straat: lange deel','View from the street: long part'),L('verborgen achter de borstwering tot ','hidden behind the parapet up to ')+num(threshold(T+H_LONG),1)+' m'+L(' afstand',' away')+' ('+zone(threshold(T+H_LONG))+')'],
+   [L('Zicht vanaf de straat: verhoogd dakdeel','View from the street: raised section'),L('verborgen achter de borstwering tot ','hidden behind the parapet up to ')+num(threshold(T+H_RISE),1)+' m'+L(' afstand',' away')+' ('+zone(threshold(T+H_RISE))+')']];
   $('impBody').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td style="text-align:left;font-family:var(--body)">'+r[1]+'</td></tr>').join('');
 }
 function everything(){ buildSegs(); sunTable(); streetTable(); variantBlock(); impactTable(); sunAll(); streetAll(); }
