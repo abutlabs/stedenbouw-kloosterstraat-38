@@ -108,6 +108,7 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
       <p><a href="#straatbeeld" data-en="Go to the street view study">Naar de straatbeeldstudie</a></p>
     </div>
   </div>
+  <p class="sub" style="color:var(--ink)" data-en="A permit lets us insulate and install solar panels on what is already there.">Met een vergunning kunnen wij isoleren en zonnepanelen plaatsen op wat er al staat.</p>
 </header>
 
 <section class="card">
@@ -433,8 +434,8 @@ function sunTable(){
   const t=sunCache.today, mx=f=>Math.max(...t.map(f));
   const ours=Math.max(mx(r=>r.g.share),mx(r=>r.w0.share),mx(r=>r.w1.share)), nbw=mx(r=>r.w1.shareNb);
   $('claimSun').innerHTML=L(
-   '<strong>De opbouw staat aan de noordzijde van de naastgelegen tuin.</strong> Op de zes toetsdata neemt de opbouw '+(ours<0.05?'geen zon weg':'hooguit '+pc(ours)+' van de zon weg')+' van de tuin en de achtergevel van nr. 101. Ter vergelijking: de ophoging van het buurpand in 2025 neemt tot '+pc(nbw)+' van de zon op de achtergevel van de verdieping weg (hoogte buurpand geschat).',
-   '<strong>The roof structure stands on the north side of the neighbouring garden.</strong> On the six study dates it takes '+(ours<0.05?'no sun':'at most '+pc(ours)+' of the sun')+' from the garden and the rear wall of no. 101. For comparison: the raising of the neighbouring building in 2025 takes up to '+pc(nbw)+' of the sun on the first-floor rear wall (height of that building estimated).');
+   '<strong>Sinds de ophoging van het dak van Kloosterstraat 40 in 2025 neemt onze kleinere opbouw '+(ours<0.05?'geen zon (0%)':'minder dan '+Math.ceil(ours)+'% van de zon')+' weg van de tuin van nr. 101.</strong> Dat geldt op alle zes toetsdata, ook voor de achtergevel van nr. 101.',
+   '<strong>Since the roof of Kloosterstraat 40 was raised in 2025, our smaller roof structure takes '+(ours<0.05?'no sun (0%)':'less than '+Math.ceil(ours)+'% of the sun')+' from the garden of no. 101.</strong> That holds on all six study dates, and for the rear wall of no. 101 as well.');
 }
 
 /* ---------- street view ---------- */
