@@ -266,7 +266,7 @@ td.o{color:var(--extra)} td.n{color:var(--nb)}
   <div class="cols">
     <div class="card"><h3 data-en="Sunlight">Bezonning</h3><p id="varSun"></p></div>
     <div class="card"><h3 data-en="View from the street">Straatbeeld</h3><p id="varStreet"></p></div>
-    <div class="card"><h3 data-en="What it costs the home">Wat het de woning kost</h3><p data-en="Without the shed the home loses its storage space. Without the raised section the roof is harder to reach.">Zonder de berging verliest de woning haar bergruimte. Zonder het verhoogde dakdeel is het dak moeilijker bereikbaar.</p></div>
+    <div class="card"><h3 data-en="What it costs the home">Wat het de woning kost</h3><p data-en="Without the shed the home loses its storage space. Without the raised section the ladder to the roof gets longer and the roof is less safe to reach.">Zonder de berging verliest de woning haar bergruimte. Zonder het verhoogde dakdeel wordt de ladder naar het dak langer en is het dak minder veilig bereikbaar.</p></div>
   </div>
 </section>
 
@@ -395,7 +395,7 @@ const $=id=>document.getElementById(id);
 const SCEN=[['terrace','Alleen dakterras (1988)','Terrace only (1988)'],['today','Vandaag','Today'],['proposal','Voorstel','Proposal'],['noshed','Variant: zonder berging en verhoging','Variant: no shed, no raised section']];
 const SCEN_NOTE={
  terrace:['Aanbouw met rondom een borstwering, zonder opbouw. Zo staat het op de gewaarmerkte tekening van 1988.','Extension with a parapet all round and nothing on the roof, as on the stamped 1988 drawing.'],
- today:['De huidige situatie: berging aan de straat, lang deel erachter, verhoogd dakdeel tegen het hoofdgebouw.','The present situation: shed at the street, long part behind it, raised section against the main house.'],
+ today:['De huidige situatie: berging aan de straat, lang deel erachter, verhoogd dakdeel tegen het hoofdgebouw. Vanaf het verhoogde dakdeel gaat een ladder naar het dak: het is de veilige toegang tot het dak.','The present situation: shed at the street, long part behind it, raised section against the main house. A ladder runs from the raised section to the roof: it is the safe way up to the roof.'],
  proposal:['Het verhoogde dakdeel wordt verlaagd van 2,77 m naar 2,21 m boven het terras. De rest blijft.','The raised section is lowered from 2.77 m to 2.21 m above the terrace. The rest stays.'],
  noshed:['De berging aan de straat verdwijnt en het verhoogde dakdeel wordt verlaagd naar 2,21 m. Alleen het lange deel met de trap blijft.','The shed at the street is removed and the raised section is lowered to 2.21 m. Only the long part with the stair stays.']};
 let cur={date:DATES[2],scen:'today',min:720,d:6};
@@ -540,7 +540,13 @@ function drawElev(){
     c.globalAlpha=1; c.strokeStyle=ink;
     if(shed) c.strokeRect(X(0),Y(T+H_SHED),1.70*sc,(T+H_SHED)*sc);
   }
-  c.beginPath(); c.moveTo(0,gy); c.lineTo(W,gy); c.stroke();
+  if(hasRoof){ /* ladder from the raised section to the main roof */
+    const lt=T+riseH(cur.scen), xa=X(4.42), xb=X(4.74);
+    c.strokeStyle=ink; c.lineWidth=2.5; c.beginPath(); c.moveTo(xa,Y(lt)); c.lineTo(xa,Y(9.0)-10); c.moveTo(xb,Y(lt)); c.lineTo(xb,Y(9.0)-10); c.stroke();
+    c.lineWidth=2; for(let h=lt+0.3;h<9.0;h+=0.3){ c.beginPath(); c.moveTo(xa,Y(h)); c.lineTo(xb,Y(h)); c.stroke(); }
+    c.fillStyle=ink; c.font=F('500',21); c.textAlign='right'; c.fillText(L('ladder naar het dak','ladder to the roof'),xa-10,Y((lt+9.0)/2)+6);
+  }
+  c.strokeStyle=ink; c.lineWidth=2; c.beginPath(); c.moveTo(0,gy); c.lineTo(W,gy); c.stroke();
   /* person for scale */
   const px=X(2.6); c.lineWidth=3; c.beginPath(); c.moveTo(px,gy); c.lineTo(px,Y(1.5)); c.stroke(); c.beginPath(); c.arc(px,Y(1.65),8,0,7); c.fillStyle=ink; c.fill(); c.lineWidth=2;
   c.fillStyle=ink; c.textAlign='center'; c.font=F('600',26);
